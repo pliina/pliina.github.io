@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polina Kuzmenko · Curriculum Vitae</title>
+<style>
+@font-face{font-family:G;src:url(G.ttf)}@font-face{font-family:C;src:url(C.ttf)}
+*{box-sizing:border-box}body{--edge:max(14px,2.2vw);--line:2px solid #291c38;margin:0;background:#fdfdfd;color:#291c38;font:clamp(16px,1.36vw,26px)/1.35 G,sans-serif}
+a{color:inherit;text-decoration:none}a:hover,.on,u,.link,summary:hover{text-decoration:underline 2px;text-underline-offset:.2em}
+nav,footer{display:grid;grid-template-columns:11% 1fr auto 1fr 11%;align-items:center;padding:0 calc(var(--edge) - 2px);border:var(--line);position:sticky;top:0;background:#fdfdfd;z-index:2;font-size:clamp(14px,1.1vw,22px);height:clamp(46px,3.6vw,65px)}
+nav>*{justify-self:start}nav>*:nth-child(n+4){justify-self:end}nav small{font:inherit;opacity:.52}
+header{background:#aa8bcf;padding:5vw var(--edge) 2.6vw;position:relative;overflow:hidden}
+h1,h2,h3,p{font:inherit;margin:0}h1{font-size:10vw;letter-spacing:-.064em;line-height:1;margin-left:-.07em}i{font:normal 1.3em/.85 C;letter-spacing:-.055em}
+header img{width:15vw;position:absolute;right:4vw;top:12%;transform:rotate(12deg)}
+.row,summary,.extra,.identity{display:grid;grid-template-columns:6% 31% 1fr;align-items:start;padding:2.5vw var(--edge);border-top:var(--line)}
+.identity{grid-template-columns:37% 1fr auto;align-items:center;background:#bfd1ee}
+h2,.identity strong{font:inherit;font-size:2.5vw;line-height:1.06;letter-spacing:-.04em}
+.num{font:3vw/.9 C;letter-spacing:-.05em}
+p+p,article+article{margin-top:1em}article+article{border-top:1px solid #291c3855;padding-top:1em}
+h3{display:flex;justify-content:space-between;gap:1em;letter-spacing:-.025em;font-size:1.22em;margin-bottom:.25em}
+time{font:1rem G;white-space:nowrap}
+.copy{max-width:62ch}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";justify-self:end;font:2em/1 G}details[open] summary:after{content:"−"}
+summary:hover,details[open]{background:#eed0df}
+.extra{border:none;padding-top:0}.extra>div{grid-column:3}
+footer{position:static;display:flex;justify-content:space-between;height:auto;padding:2em var(--edge)}
+.print{display:none}
+@media screen and (max-width:760px){
+nav{grid-template-columns:repeat(5,auto);justify-content:space-between;font-size:13px}
+header{padding-block:12vw 7vw}header img{top:26%;width:17vw}
+.row,summary,.extra{grid-template-columns:12% 1fr auto;row-gap:18px;padding-block:24px}
+.row>div,.extra>div{grid-column:2/-1}.identity{grid-template-columns:1fr auto;gap:7px;padding-block:20px;font-size:14px}
+.identity strong{grid-column:1/-1}h2,.identity strong{font-size:26px}.num{font-size:30px}
+h3{display:block;font-size:19px}time{display:block;margin-block:5px;font-size:14px}footer{flex-wrap:wrap;gap:18px}
+.extra{padding-top:0}}
+#playground{scroll-margin-top:70px}.extra a+p{margin-top:1em}@page{size:A4;margin:0}
+@media print{
+body{--edge:13mm;--line:1pt solid #291c38;font:10pt/1.27 G;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,.web,details{display:none!important}.print{display:inline}
+header{padding:7mm var(--edge) 5mm}h1{font-size:51pt}header img{width:26mm;top:4mm}
+.identity,.row{padding-block:4.8mm;grid-template-columns:8% 27% 1fr}
+.identity{display:flex;justify-content:space-between}.identity strong{font-size:20pt}
+h2{font-size:15pt}.num{font-size:19pt}h3{font-size:12pt}time{font-size:9pt}
+article+article,p+p{margin-top:2mm}article+article{padding-top:2mm}
+footer{border:0;border-top:var(--line);font-size:10pt;padding:5mm var(--edge)}
+a{text-decoration:none!important}
+}
+@media screen{
+#playground[open]{background:#fdfdfd}#playground[open] summary{background:#eed0df}
+.extra{padding-top:2em}.extra article{max-width:62ch}
+.mood{position:relative;aspect-ratio:100/103;margin:0 var(--edge) 3vw;isolation:isolate}
+.mood button{position:absolute;left:var(--x);top:calc(var(--y)*100% / 103);width:var(--w);padding:0;border:0;cursor:zoom-in;background:none}
+.mood img{display:block;width:100%;height:auto;border:2px solid}
+.mood button:is(:hover,:focus-visible){z-index:1}
+@media(max-width:760px){.mood{aspect-ratio:100/273}.mood button{left:var(--a);top:calc(var(--b)*100% / 273);width:var(--c)}}
+.series{border-top:2px solid;display:grid;grid-template-columns:20% 80%;padding:2vw var(--edge);align-items:start}
+.series h4{margin:0;font:normal clamp(26px,3vw,68px)/1 C;letter-spacing:-.04em;padding-right:1em}
+.strip{display:flex;gap:1.6vw;align-items:center;overflow:auto;scrollbar-width:thin;scrollbar-color:#291c38 transparent;padding-bottom:12px;scroll-snap-type:x proximity}
+.strip button{flex:none;border:none;padding:0;cursor:zoom-in;background:transparent;scroll-snap-align:start}
+.strip img{display:block;width:auto;height:clamp(180px,22vw,500px);border:2px solid}
+.strip button:nth-child(even) img{height:clamp(148px,17vw,400px)}
+.strip button:hover img{border-color:#ad4989}
+button{font:inherit;color:inherit;cursor:pointer}
+dialog{background:#fdfdfd;color:#291c38;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none}
+dialog[open]{display:grid;grid-template-rows:1fr auto}
+dialog img{width:100%;height:calc(100dvh - 76px);object-fit:contain;touch-action:pan-y pinch-zoom}
+.controls{border-top:2px solid;display:flex;justify-content:space-between;align-items:center;padding:0 var(--edge)}
+.controls button{background:none;border:0;padding:12px;min-width:44px}.controls button:hover{text-decoration:underline}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){.series{display:block;padding-block:20px}.series h4{margin-bottom:16px}.strip{gap:12px}.strip img{height:53vw}.strip button:nth-child(even) img{height:44vw}}
+}
+@media print{dialog{display:none!important}}
+</style></head><body>
+<nav><a href="cv.html" class="on" aria-current="page">CV</a><a href="./#about">About</a><a href="./#works">Works</a><a href="./#contacts">Contacts</a><span><a id="switchLang" href="cv-ru.html" hreflang="ru">RU</a> | <u>ENG</u></span></nav><script>
+{const langLink=document.getElementById('switchLang'),target=langLink.getAttribute('href')
+ function syncLang(){langLink.href=target+location.hash}
+ syncLang();addEventListener('hashchange',syncLang)
+ const play=document.querySelector('#playground')
+ if(play){
+  if(location.hash==='#playground')play.open=true
+  play.addEventListener('toggle',()=>langLink.href=target+(play.open?'#playground':''))
+ }}
+</script>
+<header><h1>Curriculum <i>Vitae</i></h1><img src="img/6-1.webp" alt=""></header>
+<main>
+<div class="identity"><strong>Polina Kuzmenko</strong><span>Multimedia designer · Moscow</span><a class="link web" href="Polina-Kuzmenko-CV.pdf" download>Download CV&nbsp;↓</a></div>
+<section class="row"><span class="num">01</span><h2>About me</h2><div class="copy">
+<p>I&nbsp;design visual identities. I&nbsp;start with the atmosphere I&nbsp;want to&nbsp;create and the associations I&nbsp;want to&nbsp;evoke. From there, I&nbsp;look for a&nbsp;visual metaphor that can carry through a&nbsp;whole project, from a&nbsp;printed page to&nbsp;a&nbsp;moving image.</p>
+<p>In&nbsp;my&nbsp;personal work, I&nbsp;use bright colours and playful floral forms to&nbsp;create a&nbsp;sense of&nbsp;lightness. I&nbsp;often draw inspiration from natural phenomena and retro graphics.</p>
+<p class="web">I&nbsp;like to&nbsp;follow an&nbsp;idea all the way through production. I&nbsp;work independently and in&nbsp;teams, moving between screens and the workshop to&nbsp;make animations, prototypes, books and objects.</p>
+</div></section>
+<section class="row"><span class="num">02</span><h2>Experience</h2><div>
+<article><h3><span>Graphic designer · <a class="link web" href="./#category/1">RROOM</a><span class="print">RROOM</span> &amp; ArtDealers</span> <time>2025–2026</time></h3>
+<p>I&nbsp;worked with a&nbsp;fellow designer to&nbsp;create event posters and promotional videos for the music label RROOM and the auction house ArtDealers. I&nbsp;focused on&nbsp;poster layouts.</p>
+<p>For the launch of&nbsp;ArtDealers, we&nbsp;built the visual identity from scratch, including the logo and the graphic elements the team still uses today.</p></article>
+<article><h3>Freelance multimedia designer <time>2023 – Present</time></h3>
+<p>Ongoing clients include VERSTA, APS Energia and UralAsbest in&nbsp;Yekaterinburg.</p>
+<p class="web">I&nbsp;also create illustrations for HSE ART AND DESIGN STORE and the café Don’t Cry, Drink Coffee.</p></article>
+</div></section>
+<section class="row"><span class="num">03</span><h2>Education</h2><div>
+<h3>HSE Art and Design School <time>Expected 2027</time></h3>
+<p>Bachelor’s programme in&nbsp;Animation and Illustration · Motion Design</p>
+<p class="web">I&nbsp;also participate in&nbsp;design competitions and open calls on&nbsp;<a class="link" href="https://hsedesign.ru/designer/a42f87427f644b19b89928adb99d0fe2">HSE Design</a> and other platforms.</p></div></section>
+<section class="row"><span class="num">04</span><h2>Additional<br>education</h2><div>
+<article><h3>INSIDE LVMH Certificate <time>2026</time></h3>Creation &amp; Branding, Retail &amp; Client Experience</article>
+<article><h3>HSE Art and Design School</h3>
+<p class="web">As&nbsp;part of&nbsp;my&nbsp;bachelor’s programme, I&nbsp;earned a&nbsp;microcredential in&nbsp;theatre mediation and took courses in&nbsp;jewellery design, experimental film, illustration using the Ikigai technique, product design and interactive design with TouchDesigner.</p>
+<span class="print">Theatre mediation microcredential. Coursework in&nbsp;jewellery design, experimental film, Ikigai illustration, product design and interactive design with TouchDesigner.</span></article></div></section>
+<section class="row"><span class="num">05</span><h2>Expertise</h2><div>Brand identity, 2D and 3D animation, motion design, 2D and 3D illustration, large-format graphics, editorial design, print production, web design and app prototyping.</div></section>
+<section class="row"><span class="num">06</span><h2>Tools</h2><div><p>Adobe Photoshop, Illustrator, After Effects, InDesign and Audition, Blender, Figma, Readymag and AI&nbsp;tools.</p>
+<p class="web">Basic knowledge of&nbsp;Tilda, TouchDesigner, Python and C#.</p></div></section>
+<section class="row"><span class="num">07</span><h2>Languages</h2><div>English (C1) · Italian (A1)</div></section>
+<details id="playground"><summary><span class="num">08</span><h2>Playground</h2></summary><div class="extra"><div><article><h3>Fashion</h3>I&nbsp;usually work in&nbsp;front of&nbsp;the camera as&nbsp;a&nbsp;model on&nbsp;fashion shoots. Occasionally, I&nbsp;take on&nbsp;the role of&nbsp;art director or&nbsp;photographer.</article></div></div><div class="gallery" aria-label="Fashion"><section class="series"><h4>Model</h4><div class="strip"><button type="button" data-full="play/20.webp" aria-label="Enlarge — Blue look on a Flacon cover"><img loading="lazy" src="play/20s.webp" width="905" height="1280" alt="Blue look on a Flacon cover"></button><button type="button" data-full="play/3.webp" aria-label="Enlarge — Plaid styling with a black horse"><img loading="lazy" src="play/3s.webp" width="1600" height="1067" alt="Plaid styling with a black horse"></button><button type="button" data-full="play/10.webp" aria-label="Enlarge — Studio portrait in plaid"><img loading="lazy" src="play/10s.webp" width="1200" height="1800" alt="Studio portrait in plaid"></button><button type="button" data-full="play/2.webp" aria-label="Enlarge — Studio portrait against a wall of letters"><img loading="lazy" src="play/2s.webp" width="1600" height="1067" alt="Studio portrait against a wall of letters"></button><button type="button" data-full="play/6.webp" aria-label="Enlarge — Fur jacket on a balcony"><img loading="lazy" src="play/6s.webp" width="1200" height="1800" alt="Fur jacket on a balcony"></button><button type="button" data-full="play/7.webp" aria-label="Enlarge — Portrait in a pale jacket"><img loading="lazy" src="play/7s.webp" width="1200" height="1800" alt="Portrait in a pale jacket"></button><button type="button" data-full="play/9.webp" aria-label="Enlarge — Reflection in a bathroom mirror"><img loading="lazy" src="play/9s.webp" width="1800" height="1200" alt="Reflection in a bathroom mirror"></button><button type="button" data-full="play/8.webp" aria-label="Enlarge — Portrait under a chrome tap"><img loading="lazy" src="play/8s.webp" width="1200" height="1800" alt="Portrait under a chrome tap"></button></div></section><section class="series"><h4>Director</h4><div class="strip"><button type="button" data-full="play/0.webp" aria-label="Enlarge — Portrait with rhinestones and white lilies"><img loading="lazy" src="play/0s.webp" width="845" height="1280" alt="Portrait with rhinestones and white lilies"></button><button type="button" data-full="play/1.webp" aria-label="Enlarge — Portrait framed by lilies"><img loading="lazy" src="play/1s.webp" width="1280" height="889" alt="Portrait framed by lilies"></button><button type="button" data-full="play/4.webp" aria-label="Enlarge — Two close-ups with coloured rhinestones"><img loading="lazy" src="play/4s.webp" width="1280" height="889" alt="Two close-ups with coloured rhinestones"></button></div></section><section class="series"><h4>Backstage &amp; runway</h4><div class="strip"><button type="button" data-full="play/16.webp" aria-label="Enlarge — Mirror and mannequin in a studio"><img loading="lazy" src="play/16s.webp" width="1280" height="1280" alt="Mirror and mannequin in a studio"></button><button type="button" data-full="play/17.webp" aria-label="Enlarge — White sculptural garment in a studio"><img loading="lazy" src="play/17s.webp" width="960" height="1280" alt="White sculptural garment in a studio"></button><button type="button" data-full="play/21.webp" aria-label="Enlarge — White sculptural looks on the runway"><img loading="lazy" src="play/21s.webp" width="960" height="1280" alt="White sculptural looks on the runway"></button><button type="button" data-full="play/19.webp" aria-label="Enlarge — Audience at a fashion show"><img loading="lazy" src="play/19s.webp" width="1280" height="853" alt="Audience at a fashion show"></button><button type="button" data-full="play/18.webp" aria-label="Enlarge — Portrait against a tufted backrest"><img loading="lazy" src="play/18s.webp" width="1280" height="720" alt="Portrait against a tufted backrest"></button></div></section></div><div class="extra"><div><article><h3>Jewellery design</h3><a class="link" href="https://hsedesign.ru/project/tamed-beauty-6a362a66e90c4dacb14d96cc578f9319">Tamed Beauty ↗</a><p><i>Tamed Beauty</i> is&nbsp;a&nbsp;jewellery brand that explores the forms natural beauty takes in&nbsp;the&nbsp;city. For me,&nbsp;even a&nbsp;flower growing in&nbsp;an&nbsp;urban setting is&nbsp;a&nbsp;symbol of&nbsp;nature’s perfection.</p><p>With this collection, I&nbsp;wanted to&nbsp;capture how vulnerability and vitality coexist. I&nbsp;see that same tension in&nbsp;flowers and in&nbsp;women today, in&nbsp;the way both hold their ground under pressure.</p><p>Each piece was cast in&nbsp;metal and finished by&nbsp;hand.</p></article></div></div><div class="mood" aria-label="Tamed Beauty"><button type="button" style="--x:3%;--y:3;--w:39%;--a:3%;--b:3;--c:64%" data-full="play/24.webp" aria-label="Enlarge — Pendant among orange flowers"><img loading="lazy" src="play/24s.webp" alt="Pendant among orange flowers" width="1800" height="1270"></button><button type="button" style="--x:39%;--y:18;--w:17%;--a:64%;--b:24;--c:32%" data-full="play/11.webp" aria-label="Enlarge — Silver pendant suspended from a plant"><img loading="lazy" src="play/11s.webp" alt="Silver pendant suspended from a plant" width="1166" height="1750"></button><button type="button" style="--x:61%;--y:2;--w:18%;--a:9%;--b:57;--c:36%" data-full="play/22.webp" aria-label="Enlarge — Blue ring with pink flowers"><img loading="lazy" src="play/22s.webp" alt="Blue ring with pink flowers" width="1800" height="1800"></button><button type="button" style="--x:73%;--y:15;--w:24%;--a:47%;--b:80;--c:49%" data-full="play/15.webp" aria-label="Enlarge — Portrait in red by a window"><img loading="lazy" src="play/15s.webp" alt="Portrait in red by a window" width="1213" height="1800"></button><button type="button" style="--x:9%;--y:39;--w:32%;--a:3%;--b:103;--c:47%" data-full="play/13.webp" aria-label="Enlarge — Metalwork among leaves and soil"><img loading="lazy" src="play/13s.webp" alt="Metalwork among leaves and soil" width="1190" height="794"></button><button type="button" style="--x:47%;--y:46;--w:23%;--a:6%;--b:143;--c:44%" data-full="play/14.webp" aria-label="Enlarge — Floral earrings and pendant"><img loading="lazy" src="play/14s.webp" alt="Floral earrings and pendant" width="1200" height="1800"></button><button type="button" style="--x:3%;--y:65;--w:19%;--a:54%;--b:159;--c:37%" data-full="play/23.webp" aria-label="Enlarge — Blue and green floral rings"><img loading="lazy" src="play/23s.webp" alt="Blue and green floral rings" width="1800" height="1800"></button><button type="button" style="--x:20%;--y:75;--w:34%;--a:36%;--b:204;--c:60%" data-full="play/25.webp" aria-label="Enlarge — Fine necklace against a white top"><img loading="lazy" src="play/25s.webp" alt="Fine necklace against a white top" width="1800" height="1270"></button><button type="button" style="--x:66%;--y:61;--w:22%;--a:4%;--b:218;--c:34%" data-full="play/12.webp" aria-label="Enlarge — Jewellery on pink fabric"><img loading="lazy" src="play/12s.webp" alt="Jewellery on pink fabric" width="1200" height="1800"></button></div></details>
+</main>
+<footer><a href="mailto:kkarych96@yandex.ru">kkarych96@yandex.ru</a><a href="https://t.me/plii_na">Telegram @plii_na</a><a href="https://www.behance.net/7e162b35">Behance ↗</a><a class="web" href="./">Back to&nbsp;portfolio ↑</a></footer>
+<dialog aria-label="Playground gallery"><img alt=""><div class="controls"><button aria-label="Previous image">⟵</button><span aria-live="polite"></span><button aria-label="Next image">⟶</button><button autofocus>Close ×</button></div></dialog>
+<script>
+const dialog=document.querySelector('dialog'),large=dialog.querySelector('img'),buttons=dialog.querySelectorAll('button'),items=[...document.querySelectorAll('[data-full]')]
+let pos=0,startX
+function show(n){
+ pos=(n+items.length)%items.length
+ const item=items[pos]
+ large.src=item.dataset.full
+ large.alt=item.firstChild.alt
+ dialog.querySelector('span').textContent=(pos+1)+' / '+items.length
+}
+items.forEach((item,n)=>item.onclick=()=>{show(n);dialog.showModal()})
+buttons[0].onclick=()=>show(pos-1)
+buttons[1].onclick=()=>show(pos+1)
+buttons[2].onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}
+large.ontouchstart=e=>startX=e.touches.length===1?e.touches[0].clientX:null
+large.ontouchend=e=>{if(startX==null)return;let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>50)show(pos-Math.sign(dx));startX=null}
+
+const flower=document.querySelector('header img');let i=0
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{i=(i+1)%3;flower.src='img/6-'+(i+1)+'.webp'},165)
+if(location.hash==='#playground'){const section=document.querySelector('details');section.open=true;document.fonts.ready.then(()=>section.scrollIntoView())}
+</script></body></html>

@@ -1,0 +1,602 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Polina Kuzmenko · Design Portfolio</title>
+<style>
+@font-face{font-family:G;src:url(G.ttf)}@font-face{font-family:C;src:url(C.ttf)}
+*{box-sizing:border-box}html{--ink:#291c38;--paper:#FDFDFD;--h:clamp(46px,3.6vw,65px);scroll-padding-top:var(--h);scroll-behavior:smooth}body{position:relative;margin:0;color:var(--ink);background:var(--paper);font:clamp(14px,1.1vw,22px) G}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none;padding:0;text-underline-offset:.2em}a:hover,button:hover,.on,[aria-expanded=true]{text-decoration:underline;text-decoration-thickness:2px}button:disabled{opacity:.52;cursor:default;text-decoration:none}
+header,footer,.grain{position:relative;isolation:isolate}header{overflow:hidden;padding:7vw 0 3vw 7vw;background:#97b9e3}h1,h2{margin:0;font:normal 8.9vw/1 G;letter-spacing:-.055em}i{font:normal 1.36em/.9 C;letter-spacing:-.055em}h1 span,h1 i{display:inline-block;animation:enter .85s both}h1 i{animation-delay:.22s}@keyframes enter{from{transform:translateY(60%);opacity:0}}
+nav,.bar{height:var(--h);position:sticky;top:0;z-index:5;display:grid;align-items:center;grid-template-columns:11% 1fr auto 1fr 11%;padding:0 2.2%;background:var(--paper);border:2px solid}nav>*{justify-self:start}nav>*:nth-child(n+4){justify-self:end}
+#about{display:grid;grid-template-columns:13% 16% 4% 17% 23% 20% 7%;padding:7.8vw 0 5vw;min-height:44vw}
+#photo{grid-column:2;object-position:center;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d7d0cd;border:2px solid;display:grid;place-items:center}
+h2{grid-column:4/6;font-size:2.9vw;letter-spacing:-.04em}
+#bloom{grid-column:6;width:95%;align-self:center;animation:draw 2s both}#bloom img,#bloom svg,.bud>*{width:100%;display:block;max-height:23vw;object-fit:contain;animation:sway 4s infinite alternate ease-in-out}
+@keyframes draw{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}@keyframes sway{to{transform:rotate(12deg)}}
+#bio{grid-column:5/7;white-space:nowrap;font-size:min(1.9vw,clamp(16px,1.45vw,28px));line-height:1.3;align-self:end;margin:4vw 0 0;max-width:none;letter-spacing:normal}
+#works{padding-bottom:5vw}.cat{--row:clamp(78px,6.6vw,140px);position:relative;text-align:center;background:linear-gradient(transparent,var(--tone) 50%,transparent) 0 0/100% var(--row) no-repeat;padding-bottom:calc(var(--row)/2 - 14px)}
+.cat:before{content:'';position:absolute;inset:0;background:linear-gradient(var(--tone) 0 calc(100% - var(--row)/2),transparent);opacity:0;transition:.4s;z-index:-2}.open:before{opacity:1}
+.label{height:calc(var(--row)/2 + 14px);padding:calc(var(--row)/2 - 14px) 25px 0;line-height:28px}
+.tray{margin:auto;position:relative;top:4px;width:1px;height:0;background:var(--paper);overflow:hidden;transition:width .48s,height .48s;display:flex;align-items:center}
+.cat:not(:last-child):not(.open) .label:after{content:'';position:absolute;top:calc(var(--row)/2 + 17px);left:50%;height:calc(var(--row) - 34px);border-left:2px solid;z-index:2}
+.open .tray{width:96%;height:clamp(175px,16vw,320px);border:2px solid;top:9px}
+.track{display:flex;gap:3vw;padding:0 3vw;overflow:auto;scrollbar-width:none;align-items:start;min-width:100%;justify-content:safe center}
+.card{flex:none;width:clamp(136px,12vw,250px);text-align:left;overflow-wrap:anywhere;animation:enter .48s both}
+.media{display:block;width:100%;aspect-ratio:7/5;object-fit:contain;border:2px solid var(--ink);margin-bottom:5px}.kill{background:black}
+footer{height:max(76svh,440px);overflow:hidden;border-top:2px solid;display:grid;place-items:center}footer h2{grid-column:1;font-size:13vw}
+address{position:absolute;bottom:0;padding:2vw 3vw;display:flex;align-items:end;justify-content:space-between;width:100%;font-style:normal;z-index:3;border-bottom:2px solid}
+#field{position:absolute;inset:0 0 105px}.bud{position:absolute;transition:top 2s,left 2s, width .4s;aspect-ratio:1}.bud>*{height:100%;max-height:none}
+.bar{top:var(--h);display:flex;justify-content:center;gap:5vw;border-top:0}#detail{text-align:center}#detail .media{max-width:1100px;width:90%;max-height:68vh;margin:3vw auto}#detail h2{margin:20px}
+aside{padding:18px;text-align:center;font-size:14px}aside button{margin:8px;text-decoration:underline}
+@media(max-width:700px){nav{grid-template-columns:auto auto auto auto auto;justify-content:space-between;font-size:13px}header{padding:17vw 0 9vw 4vw}h1{font-size:10.4vw}#about{padding:13vw 6%;grid-template-columns:35% 6% 59%;row-gap:24px}#photo{grid-column:1;grid-row:1/3}h2{grid-column:3;font-size:5.7vw}#bloom{grid-column:3;width:45%;justify-self:center}#bio{grid-column:1/4;margin:0 0 12vw 14%}address{flex-wrap:wrap;gap:14px;padding:20px}address span{width:100%}.track{gap:20px;padding:0 20px}.card{font-size:13px}.open .tray{height:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#bloom img{max-height:none}#bloom:hover{transform:rotate(-14deg)}#bloom{transition:transform .5s}
+.card{line-height:1.35;padding-bottom:4px}
+.card:hover,.card:focus-visible{text-decoration:underline solid currentColor 2px;text-underline-offset:.2em;text-decoration-skip-ink:none}.cat:not(.open){background-image:linear-gradient(transparent,#b79bd677 23%,#ae8bcd 50%,#b79bd677 77%,transparent)}
+#detail .media{height:auto;aspect-ratio:auto;width:auto;max-width:94%;max-height:73vh}
+.track{touch-action:pan-x pan-y}.cat.open{padding-bottom:calc(var(--row)/2 + 12px)}
+@media(max-width:700px){#bloom img{max-height:24vw}.open .tray{height:184px}}
+
+html{--edge:max(14px,2.2vw)}
+nav{padding-inline:calc(var(--edge) - 2px)}
+header,address,footer h2{padding-left:var(--edge)}
+h1{font-size:9.85vw;margin-left:-.078em}
+footer h2{justify-self:start;margin-left:-.078em}
+u,a,button,.on{ text-decoration-thickness:2px;text-underline-offset:.2em }
+#bio{margin-top:0}
+#about:after{content:"";grid-column:1/-1;grid-row:2;height:2px;background:var(--ink);margin:3.3vw 0}
+#bio{grid-row:3}
+.card .media{object-fit:cover}
+.cat{background:none!important}
+.cat:before,.cat:after{content:"";position:absolute;inset:0;z-index:-1;transition:opacity .35s;pointer-events:none}
+.cat:after{background:linear-gradient(transparent,#b79bd677 23%,#ae8bcd 50%,#b79bd677 77%,transparent)}
+.cat.open:after{opacity:0}
+.cat:before{background:linear-gradient(transparent,var(--tone) calc(var(--row)/2),var(--tone) calc(100% - var(--row)/2),transparent)}
+.cat:not(:last-child):not(.open) .label:after{transform:translateX(-1px)}
+.tray{width:2px}
+#bloom,.bud{display:grid;place-items:center}
+#bloom img,.bud img{grid-area:1/1;pointer-events:none;visibility:hidden;animation:none}
+#bloom img:first-child,.bud img:first-child{visibility:visible}
+.bud.burst{opacity:1;animation:pop .46s ease-in both;pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(.01);opacity:0}}
+body:after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:var(--noise) repeat;background-size:128px;opacity:.031}
+@media(max-width:700px){
+h1{font-size:11.6vw}#about:after{grid-column:1/4;grid-row:3;margin:0 -6vw}#bio{grid-row:4;margin-inline:-2vw;font-size:min(4.1vw,20px)}
+}
+.open .tray.reel{display:block;height:auto;animation:unfold .45s ease-out}
+@keyframes unfold{from{clip-path:inset(0 49.9%)}to{clip-path:inset(0)}}
+.reel{--small:clamp(165px,17vw,300px);--large:min(54svh,43vw,640px);--gap:clamp(18px,2.5vw,50px)}
+.ribbon{position:relative;display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;scrollbar-width:none;overflow-anchor:none;padding:var(--gap);overscroll-behavior-x:contain}
+.piece{flex:none;display:flex;text-align:left;align-items:center;gap:0}
+.poster{display:block;text-align:left;line-height:1.35;flex:none}
+.poster:hover,.poster[aria-expanded=true]{text-decoration:underline 2px;text-underline-offset:.2em}
+.poster :is(img,video){display:block;box-sizing:content-box;width:auto;height:min(var(--small),calc(46vw / var(--r)));aspect-ratio:var(--r);border:2px solid;margin-bottom:8px;transition:height .46s cubic-bezier(.25,.7,.3,1)}
+.poster span{display:block;width:0;min-width:100%;overflow-wrap:anywhere}
+.piece.selected .poster :is(img,video){height:min(var(--large),calc(49vw / var(--r)))}
+.note{width:0;overflow:hidden;transition:width .46s}
+.selected .note{width:clamp(250px,25vw,460px)}
+.note p{margin:0;padding:0 var(--gap);width:clamp(250px,25vw,460px);line-height:1.4;animation:enter .35s both}
+.more{display:flex;align-items:center;justify-content:center;gap:4vw;flex-wrap:wrap}
+.more:not(:empty){padding:1vw 4vw 5vw}
+.more img{height:auto;width:clamp(140px,27vw,400px);border:2px solid;animation:enter .4s both}
+.more img:nth-child(even){margin-top:5vw;width:clamp(130px,21vw,340px)}
+.controlsAds{display:flex;align-items:center;justify-content:center;gap:2em;border-bottom:2px solid}
+.controlsAds button{min-width:44px;height:44px}
+@media(max-width:760px){
+.reel{--large:min(50svh,90vw)}
+.piece{flex-direction:column}
+.piece.selected{width:82vw}
+.piece.selected .poster :is(img,video){height:min(var(--large),calc(79vw / var(--r)))}
+.selected .note,.note p{width:80vw}.note p{padding:1em 0 0}
+.more img,.more img:nth-child(even){width:38vw}
+}
+#detail{--caption:clamp(12px,1.05vw,17px)}
+#detail .caseheading{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:.75em var(--edge);font:clamp(24px,2.25vw,62px)/1.1 G;letter-spacing:-.04em;text-align:left;gap:1em}
+#detail .media,.issue img{border:0;display:block;height:auto;width:100%;max-width:none;max-height:none;margin:0}
+#detail{background:var(--case-bg);color:var(--case-text);min-height:calc(100svh - var(--h))}
+#detail .bar{color:var(--ink)}
+#detail>.media,.issue>img:first-child{width:calc(100% - 2 * var(--edge));margin-inline:auto}
+.lead>div{border-block:2px solid;padding-block:1.5em}
+body:has(#detail:not([hidden])):after{display:none}
+.issue{text-align:left;font:var(--caption)/1.4 G;display:grid;grid-template-columns:100%;gap:7vw;padding-bottom:7vw}
+.issue p,.issue a{font:inherit;margin:0;max-width:38ch;text-wrap:pretty}
+.issue p+p{margin-top:1.2em}
+.issue a{text-decoration:underline;text-underline-offset:.25em}
+.arrange{display:grid;align-items:center}
+.lead{grid-template-columns:38% 38%;margin-left:14%;gap:7%}
+.flat{width:74%;margin-left:var(--edge)}
+.caption{margin-left:54%;padding-right:var(--edge)}
+.stagger{grid-template-columns:35% 51%;gap:6%;margin-left:6%}
+.stagger img:first-child{margin-top:40%}
+.feature{grid-template-columns:62% 1fr;gap:6%;padding-right:var(--edge)}
+.offset{grid-template-columns:50% 30%;gap:8%;margin-left:10%}
+.offset img:last-child{margin-bottom:60%}
+.closing{grid-template-columns:35% 1fr;gap:5%;margin:0 6% 0 12%}
+.loop{display:flex;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.loop:active{cursor:grabbing}
+.loop>div{display:flex;flex:none;gap:2vw;padding-right:2vw;align-items:center}
+.loop img{width:44vw;user-select:none;-webkit-user-drag:none}
+.issue .waiting{opacity:0;transform:translateY(26px)}
+.issue img,.issue p,.issue a{transition:opacity .7s,transform .85s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:700px){
+.issue{gap:12vw}.lead{grid-template-columns:1fr 36%;gap:5%;margin:0 4%}
+.flat{width:94%}.caption{margin-left:20%}.loop img{width:79vw}
+.feature{grid-template-columns:100%;gap:6vw}.feature p{margin-left:12%}
+.stagger,.offset{margin-left:3%;grid-template-columns:43% 51%;gap:4%}
+.closing{margin:0 4%;grid-template-columns:34% 1fr}
+}
+.issue .plan{width:90%;margin:auto}.loop img{align-self:center}
+.loop.joined>div{gap:0;padding:0}
+.scanIntro,.scanGrid{margin-inline:var(--edge)}
+.scanIntro{border-block:2px solid;display:flex;justify-content:space-between;padding:1.55em 0;gap:2em}
+.issue .scanIntro>p{max-width:45ch;margin:0}
+.scanSet{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center;margin-inline:var(--edge)}
+.scanSet img+img{margin-top:9vw}
+.scanWide{margin-inline:var(--edge)}
+.scanStory{width:78%;margin:auto}
+@media(max-width:750px){.scanIntro,.scanSet{display:grid;grid-template-columns:100%;gap:1em}.scanSet img+img{margin:0}.scanStory{width:calc(100% - 2 * var(--edge))}}
+
+.motionBio,.filmPair,.filmChapter{margin-inline:var(--edge);display:grid;align-items:center;gap:4vw;grid-template-columns:1fr 1fr}
+.motionBio{grid-template-columns:32% 1fr;gap:9vw;margin-inline:13vw}
+.motionBio p{max-width:45ch}
+.motionBio p+p{border-top:2px solid;padding-top:1.2em;max-width:none}
+.motionBio a,.filmChapter a{display:inline-block;margin-top:1.6em;padding-block:.5em}
+.motionBio.tower img{aspect-ratio:5/7;object-fit:cover}
+.filmPair>img:nth-child(2){margin-top:10vw}
+.filmSolo{width:74%;margin:auto}
+.filmChapter{border-top:2px solid;padding-top:2vw;align-items:start}
+.filmChapter h3{margin:0;font:clamp(22px,2.4vw,48px)/1.08 G;letter-spacing:-.04em}
+.filmStrip img{width:47vw}
+@media(max-width:700px){
+.motionBio{grid-template-columns:35% minmax(0,1fr);margin-inline:var(--edge);gap:4vw;align-items:start}
+.motionBio a,.filmChapter a{margin-top:.7em}
+.filmSolo{width:95%}.filmStrip img{width:81vw}
+.filmPair,.filmChapter{grid-template-columns:100%;gap:6vw}
+.filmPair>img:nth-child(2){margin:0}
+.filmChapter{padding-top:5vw}
+}
+
+.artIntro{margin-inline:var(--edge);display:grid;grid-template-columns:repeat(12,1fr)}
+.artIntro>div{grid-column:4/10}
+.artIntro p{max-width:none}
+.artIntro p+p{border-top:2px solid;padding-top:1.2em}
+.artIntro a{display:inline-block;margin-top:1em}
+.artBand{margin-inline:var(--edge)}
+.artPair{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;margin-inline:8vw}
+.artPair>:last-child{margin-top:9vw}
+.artRoll img{width:32vw}.artRoll:has(>div:first-child>img:nth-child(2):last-child) img{width:49vw}
+.artDetail{overflow:hidden;aspect-ratio:1.65}
+.artDetail img{height:100%;object-fit:cover;object-position:50% var(--pos)}
+.artSpread:has(.artDetail){max-width:1080px}
+.artPair:has(.artDetail){width:min(84%,1640px);margin-inline:auto}
+.leafSheets{display:grid;grid-template-columns:repeat(3,1fr);margin-inline:var(--edge);gap:2vw}
+.leafSingle{width:min(46%,780px);margin:auto}
+@media(max-width:700px){.leafSheets{grid-template-columns:1fr;gap:7vw}.leafSheets,.leafSingle{width:82%;margin:auto}}
+@media(min-resolution:2dppx){.artSpread:has(.artDetail){max-width:720px}.artPair:has(.artDetail){max-width:1050px}}
+.artPair .artDetail{aspect-ratio:1.1}
+.artPair .artDetail img{width:124%;margin-left:-12%}
+.artSpread{width:80%;margin:auto}
+@media(max-width:700px){
+.artIntro>div{grid-column:1/-1}
+.artPair{margin-inline:var(--edge);gap:3vw}
+.issue .artRoll img{width:64vw!important}
+.artSpread{width:calc(100% - 2 * var(--edge))}
+}
+
+.herbWarm{width:46%;margin-left:10%}
+.herbInk{width:32%;margin:-29vw 7% 0 auto}
+.herbInk+.leafSheets{grid-template-columns:1.12fr .88fr 1fr;align-items:start;gap:3vw;margin-inline:5%}
+.herbInk+.leafSheets img:nth-child(2){margin-top:14vw}
+.herbInk+.leafSheets img:last-child{margin-top:5vw}
+.herbGold{width:40%;margin-left:16%}
+.herbGold+.leafSingle{width:49%;margin:0 10% 0 auto}
+@media(max-width:700px){
+.herbWarm{width:72%;margin-left:4%}
+.herbInk{width:61%;margin:0 4% 0 auto}
+.herbInk+.leafSheets{width:92%;margin-inline:auto;grid-template-columns:1fr 1fr;gap:4vw}
+.herbInk+.leafSheets img:first-child{grid-column:span 2;width:77%;margin:auto}
+.herbInk+.leafSheets img:nth-child(2){margin-top:4vw}
+.herbInk+.leafSheets img:last-child{margin-top:14vw}
+.herbGold{width:65%;margin-left:5%}
+.herbGold+.leafSingle{width:76%;margin-right:5%}
+}
+.semiScenes{display:grid;gap:2vw;margin-inline:var(--edge)}.semiScenes img{width:75%}.semiScenes img:nth-child(2){justify-self:end}@media(max-width:700px){.semiScenes img{width:94%}.semiScenes{gap:5vw}}
+.brandRow{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;margin-inline:var(--edge)}
+.brandRow.reverse img:first-child{order:2}
+.brandNote{display:flex;align-items:center;gap:4vw;margin-inline:var(--edge)}
+.brandNote img{width:55%}
+.brandNote p{max-width:36ch}
+.scoreLine{margin-inline:var(--edge);border-block:2px solid;padding-block:1.6em}
+.scoreLine p{margin-left:34%;max-width:47ch}
+@media(max-width:700px){.brandRow,.brandNote{display:grid;grid-template-columns:100%;gap:5vw}.brandNote img{width:100%}.scoreLine p{margin-left:6%}.brandRow.reverse img:first-child{order:0}}
+
+.sixCards{margin-inline:var(--edge);display:grid;grid-template-columns:1fr 1fr;background:#f4d964}
+.archiveGrid,.piecesGrid{display:grid;grid-template-columns:repeat(24,1fr);margin-inline:var(--edge);align-items:start}
+.archiveGrid>div:first-child{grid-column:1/14}
+.archiveGrid>div:nth-child(2){grid-column:15/-1;margin-top:16vw}
+.archiveLeft,.archiveRight{overflow:hidden}
+.archiveLeft{grid-column:4/11;margin-top:3vw}
+.archiveRight{grid-column:13/22;margin-top:10vw}
+.archiveGrid .archiveLeft img,.archiveGrid .archiveRight img{width:205%}
+.archiveGrid .archiveRight img{margin-left:-105%}
+.piecesGrid>div:first-child{grid-column:2/12}
+.piecesGrid>div:nth-child(2){grid-column:13/-1;margin-top:15vw}
+.piecesGrid>div:last-child{grid-column:5/16;margin-top:5vw}
+@media(max-width:700px){
+.archiveGrid>div:first-child{grid-column:1/22}
+.archiveGrid>div:nth-child(2){grid-column:5/-1;margin-top:9vw}
+.archiveLeft{grid-column:1/11;margin-top:8vw}
+.archiveRight{grid-column:12/-1;margin-top:20vw}
+.piecesGrid>div:first-child{grid-column:1/19}
+.piecesGrid>div:nth-child(2){grid-column:4/-1;margin-top:8vw}
+.piecesGrid>div:last-child{grid-column:2/21;margin-top:8vw}
+}
+.logoMotion{width:min(78%,1030px);margin:auto}.verstaPattern{width:min(80%,945px);margin:auto}
+.drinkPair{margin-inline:var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+@media(min-resolution:2dppx){.verstaPattern{max-width:640px}}
+@media(max-width:700px){.logoMotion,.verstaPattern{width:93%}}
+.avSplit{display:grid;grid-template-columns:37% 56%;align-items:center;gap:7%;margin-inline:8%}
+.avSplit>img:last-child{margin-top:8vw}
+.avEnd{width:65%;margin:auto}
+@media(max-width:700px){.avSplit{margin-inline:var(--edge);gap:4%;grid-template-columns:40% 56%}.avEnd{width:90%}}
+
+.uRow,.uStack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;align-items:center;margin-inline:var(--edge)}
+.uCards,.uCharts{margin-inline:10vw;gap:8vw}
+.uStack{grid-template-columns:100%;margin:0}
+.uSheets{display:grid;grid-template-columns:1fr 1fr 1fr}
+.uSheets img:first-child{grid-area:1/1/3/3}
+.uSheets img:last-child{grid-area:2/2/4/4;margin-top:8vw}
+.uCharts{grid-template-columns:58% 1fr}
+.uSolo{width:63%;margin:auto}
+
+.uMugs{grid-template-columns:48% 35%;justify-content:space-between;margin-inline:6vw;align-items:start}
+.uMugs img+img{margin-top:14vw}
+.uCards{grid-template-columns:44% 34%;justify-content:space-between}
+.uSolo{width:54%;margin:0 10% 0 auto}
+.badgePhoto{width:48%;margin-left:13%}
+.uLine{margin-inline:var(--edge)}
+.uFactory{width:46%;margin-right:6%}
+.issue .torRoll img{width:43vw}
+.issue .badgeRoll img{width:25vw}
+@media(max-width:750px){
+.uRow{margin-inline:var(--edge)}
+.uMugs{grid-template-columns:55% 42%}
+.uCards{grid-template-columns:47% 43%}
+.uCharts{grid-template-columns:1fr 1fr;gap:5vw 2vw}
+.uCharts>*{grid-column:span 2}
+.uSheets img:last-child{margin-top:18vw}
+.uSolo{width:83%;margin-right:var(--edge)}
+.badgePhoto{width:76%;margin-left:var(--edge)}
+
+.issue .torRoll img{width:80vw}
+.issue .badgeRoll img{width:46vw}
+}
+
+
+.glFlow{height:490svh}
+.glPin{position:sticky;top:calc(2 * var(--h));height:calc(100svh - 2 * var(--h));display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.glDevice{grid-column:2;width:min(34vw,38svh,380px);aspect-ratio:430/932;position:relative;overflow:hidden;border-radius:13% / 6%;background:white;box-shadow:0 0 0 5px #131017,0 0 0 7px #84788d,0 2vw 4vw #43325f35}
+.glDevice:after{content:'';position:absolute;top:1.3%;left:36%;width:28%;height:3.3%;background:#101014;border-radius:999px}
+.issue .glDevice img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;transition:opacity .24s;opacity:0}
+.glText{margin-inline:5vw;display:grid}
+.glText>div{grid-area:1/1;opacity:0;align-self:center;transition:opacity .24s}
+.glText strong{display:block;font:normal clamp(22px,2.4vw,48px)/1.1 G;margin:.5em 0}
+.glText .current,.issue .glDevice img.current{opacity:1}
+.glGallery img{border-radius:8% / 4%}
+@media(max-width:750px) and (orientation:portrait){
+.glPin{display:flex;flex-direction:column;justify-content:center;gap:4svh}
+.glDevice{width:min(59vw,calc((100svh - 270px)*.435));flex:none}
+.glText{text-align:center;font-size:14px}
+.glText strong{margin:.25em 0}
+}
+@media(prefers-reduced-motion:reduce){.glText>div,.issue .glDevice img{transition:none}}
+.issue .glGallery img{width:min(22vw,350px)}
+.issue .glLink{display:block;text-align:center;border-block:2px solid;padding:2em 0;max-width:none;margin-inline:var(--edge)}
+@media(max-width:750px){
+.issue .glGallery img{width:59vw}
+}
+
+.glBrand{display:grid;align-items:center;justify-content:space-between;margin-inline:6vw}
+.glKit{grid-template-columns:45% 42%}
+.glMock{grid-template-columns:18% 74%;margin-inline:8vw var(--edge)}
+.glMock img:first-child{margin-bottom:13vw}
+.glPoster{grid-template-columns:53% 32%}
+.glPoster img:last-child{margin-top:17vw}
+.glGoods{grid-template-columns:54% 40%;margin-inline:var(--edge)}
+.glGoods img:first-child{margin-top:19vw}
+@media(max-width:750px){
+.glKit{grid-template-columns:100%;justify-items:center;gap:10vw}
+.glKit img:last-child{width:78%}
+.glMock{margin-inline:var(--edge);grid-template-columns:14% 82%}
+.glPoster,.glGoods{grid-template-columns:100%;gap:8vw}
+.glPoster img:last-child,.glGoods img:last-child{width:74%;justify-self:end;margin:0}
+.glGoods img:first-child{margin:0}
+}
+
+.glFeed{position:absolute;inset:0;opacity:0;container-type:inline-size;transition:opacity .24s;background:#fafafa}
+.glFeed.current{opacity:1}
+.glScroll{transform:translateY(var(--shift,0%))}
+.glTop,.glBottom{background:url(glow/49-87.png) center top/100% auto no-repeat;aspect-ratio:211/375}
+.glBottom{background-position:center bottom;aspect-ratio:211/496}
+.glPromo{background:linear-gradient(115deg,#ffd8c6,#ffe9df);font:5cqw/1.26 G;color:#191419;aspect-ratio:211/79;padding:4cqw}
+.glFeed svg{position:absolute;bottom:5.8%;left:3.6%;width:92.8%;background:#dfd7eb75;backdrop-filter:blur(5px);border-radius:100px;box-shadow:0 1px 1px #b897ed99}
+.glFeed:after{content:'';position:absolute;bottom:1.1%;left:32%;width:36%;height:.65%;background:black;border-radius:20px}
+@media(prefers-reduced-motion:reduce){.glFeed{transition:none}}
+</style>
+<header><h1><span>DESIGN</span> <i>Portfolio</i></h1></header>
+<nav><a href="cv.html">CV</a><a href="#about">About</a><a href="#works">Works</a><a href="#contacts">Contacts</a><span><a id="switchLang" href="ru.html" hreflang="ru">RU</a> | <u>ENG</u></span></nav><script>
+function bindWords(value){
+ return value.replace(/(?<![\p{L}\p{N}’'-])(\p{L}{1,2}[,;:.!?]?) +(?=\S)/gu,'$1\u00a0')
+}
+
+{const langLink=document.getElementById('switchLang'),target=langLink.getAttribute('href')
+ function syncLang(){langLink.href=target+location.hash}
+ syncLang();addEventListener('hashchange',syncLang)
+ const play=document.querySelector('#playground')
+ if(play){
+  if(location.hash==='#playground')play.open=true
+  play.addEventListener('toggle',()=>langLink.href=target+(play.open?'#playground':''))
+ }}
+</script>
+<main><section id=about><img id=photo alt="Polina Kuzmenko" src="img/polina.jpg"><h2>Polina Kuzmenko</h2><div id=bloom></div><p id=bio>Welcome to&nbsp;the garden of&nbsp;young<br>and promising multidisciplinary designer<br>with passion for fashion and desire to&nbsp;create.<br>Here are some of&nbsp;my&nbsp;favorite projects<br>within different areas of&nbsp;capability.</p></section>
+<section id=works></section>
+<footer id=contacts><h2>REACH <i>Me!</i></h2><div id=field></div>
+<address><span>Moscow<br><a href="mailto:kkarych96@yandex.ru">kkarych96@yandex.ru</a></span><a href="https://t.me/plii_na">tg:&nbsp;@plii_na</a><a href="https://www.behance.net/7e162b35">Behance</a></address></footer></main>
+<template id="motion0"><article class="issue"><img src="motion/0-1.webp" width="1920" height="1080" loading="eager" alt="(Un)cultural Plants"><div class="motionBio "><img src="motion/0-0.webp" width="1240" height="1750" loading="lazy" alt="(Un)cultural Plants — poster"><div><p>Before leaving for work, a&nbsp;mother asks her sons to&nbsp;look after her beloved houseplants. Minutes later, the boys have forgotten all about them. But the plants have feelings too, and they can be&nbsp;just as&nbsp;mischievous as&nbsp;children.</p><p>3D animation in&nbsp;Blender</p><a href="https://youtu.be/YP7OhAQm2yA" target="_blank" rel="noopener noreferrer">Watch on&nbsp;YouTube ↗</a></div></div><div class="filmPair"><img src="motion/0-2.gif" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — animation 2"><img src="motion/0-3.webp" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — still 3"></div><div class="loop filmStrip" tabindex="0" aria-label="Film frames"><div><img src="motion/0-4.gif" width="1441" height="810" loading="lazy" alt="(Un)cultural Plants — animation 4"><img src="motion/0-5.webp" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — still 5"><img src="motion/0-6.webp" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — still 6"></div></div><div class="filmSolo"><img src="motion/0-7.gif" width="1440" height="810" loading="lazy" alt="(Un)cultural Plants — animation 7"></div><div class="filmPair"><img src="motion/0-8.webp" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — still 8"><img src="motion/0-9.gif" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — animation 9"></div><div class="filmSolo"><img src="motion/0-10.webp" width="1920" height="1080" loading="lazy" alt="(Un)cultural Plants — still 10"></div></article></template>
+<template id="motion1"><article class="issue"><img src="motion/1-1.gif" width="1920" height="1080" loading="eager" alt="Striped Instinct"><div class="motionBio "><img src="motion/1-0.webp" width="1417" height="2000" loading="lazy" alt="Striped Instinct — poster"><div><p>A&nbsp;boy picking wildflowers wanders into an&nbsp;apiary and upsets the bees. A&nbsp;carefree stroll turns into a&nbsp;frantic chase, then a&nbsp;surprisingly tender romance. Simple vector shapes keep the story playful even as&nbsp;the tension builds.</p><p>Motion graphics in&nbsp;Adobe After Effects</p><a href="https://youtu.be/gPzhsgnQVsU" target="_blank" rel="noopener noreferrer">Watch on&nbsp;YouTube ↗</a></div></div><div class="filmPair"><img src="motion/1-2.gif" width="1920" height="1080" loading="lazy" alt="Striped Instinct — animation 2"><img src="motion/1-3.webp" width="1920" height="1080" loading="lazy" alt="Striped Instinct — still 3"></div><div class="loop filmStrip" tabindex="0" aria-label="Film frames"><div><img src="motion/1-4.gif" width="1920" height="1080" loading="lazy" alt="Striped Instinct — animation 4"><img src="motion/1-5.webp" width="1920" height="1080" loading="lazy" alt="Striped Instinct — still 5"><img src="motion/1-6.gif" width="1920" height="1080" loading="lazy" alt="Striped Instinct — animation 6"></div></div><div class="filmPair"><img src="motion/1-7.webp" width="1920" height="1080" loading="lazy" alt="Striped Instinct — still 7"><img src="motion/1-8.webp" width="1920" height="1079" loading="lazy" alt="Striped Instinct — still 8"></div></article></template>
+<template id="motion2"><article class="issue"><img src="motion/2-7.webp" width="1920" height="1054" loading="eager" alt="Water Park Is Real Cool"><div class="motionBio "><img src="motion/2-0.webp" width="1411" height="2000" loading="lazy" alt="Water Park Is Real Cool — poster"><div><p>Three short films explore the same water park through different eyes. A&nbsp;waterslide can feel like a&nbsp;nightmare, a&nbsp;crowded pool can be&nbsp;a&nbsp;quiet refuge, and a&nbsp;single drop of&nbsp;water can carry you away from your desk.</p><p>Traditional frame-by-frame animation with digital finishing</p></div></div><div class="filmChapter"><h3>It’s Not Scary</h3><div><p>Someone always says the ride isn’t&nbsp;scary. And every time, our terrified hero believes them.</p><a href="https://youtu.be/XgqtTdJHrlc" target="_blank" rel="noopener noreferrer">Watch on&nbsp;YouTube ↗</a></div></div><div class="filmPair"><img src="motion/2-1.webp" width="1920" height="1080" loading="lazy" alt="Water Park Is Real Cool — still 1"><img src="motion/2-2.webp" width="1920" height="1358" loading="lazy" alt="Water Park Is Real Cool — still 2"></div><div class="filmSolo"><img src="motion/2-3.gif" width="1920" height="1080" loading="lazy" alt="Water Park Is Real Cool — animation 3"></div><div class="filmChapter"><h3>Even a&nbsp;Puddle Can Make a&nbsp;Deep Impression</h3><div><p>Slip beneath the surface and the noise of&nbsp;the crowd fades. For a&nbsp;moment, the pool becomes a&nbsp;world of&nbsp;its own.</p><a href="https://youtu.be/gCmMdGpqP8U" target="_blank" rel="noopener noreferrer">Watch on&nbsp;YouTube ↗</a></div></div><div class="loop filmStrip" tabindex="0" aria-label="Film frames"><div><img src="motion/2-4.webp" width="1920" height="1080" loading="lazy" alt="Water Park Is Real Cool — still 4"><img src="motion/2-5.gif" width="1920" height="1080" loading="lazy" alt="Water Park Is Real Cool — animation 5"><img src="motion/2-6.webp" width="1920" height="1080" loading="lazy" alt="Water Park Is Real Cool — still 6"></div></div><div class="filmChapter"><h3>A&nbsp;Drop</h3><div><p>When every working day feels the same, a&nbsp;single drop is&nbsp;enough to&nbsp;set off a&nbsp;daydream.</p><a href="https://vimeo.com/969271318?share=copy" target="_blank" rel="noopener noreferrer">Watch on&nbsp;Vimeo ↗</a></div></div><div class="filmSolo"><img src="motion/2-8.webp" width="1920" height="774" loading="lazy" alt="Water Park Is Real Cool — still 8"></div></article></template>
+<template id="motion3"><article class="issue"><img src="motion/3-1.gif" width="1920" height="1080" loading="eager" alt="Kill Bill"><div class="motionBio "><img src="motion/3-0.webp" width="1500" height="2000" loading="lazy" alt="Kill Bill — poster"><div><p>An&nbsp;opening title sequence for Quentin Tarantino’s&nbsp;Kill Bill. I&nbsp;drew on&nbsp;samurai art and Shinto symbols, cutting across the frame with blocks of&nbsp;colour like the slash of&nbsp;a&nbsp;katana. Grain and staccato movement give the paper-like layers an&nbsp;eight-bit rhythm.</p><p>Motion graphics in&nbsp;Adobe After Effects</p><a href="https://kinescope.io/keuR1kCnCK7CzkeHaUnDN9" target="_blank" rel="noopener noreferrer">Watch on&nbsp;Kinescope ↗</a></div></div><div class="filmPair"><img src="motion/3-2.gif" width="1920" height="1080" loading="lazy" alt="Kill Bill — animation 2"><img src="motion/3-3.gif" width="1920" height="1080" loading="lazy" alt="Kill Bill — animation 3"></div><div class="loop filmStrip" tabindex="0" aria-label="Film frames"><div><img src="motion/3-4.gif" width="1920" height="1080" loading="lazy" alt="Kill Bill — animation 4"><img src="motion/3-5.gif" width="1920" height="1080" loading="lazy" alt="Kill Bill — animation 5"><img src="motion/3-6.gif" width="1920" height="1080" loading="lazy" alt="Kill Bill — animation 6"></div></div><div class="filmSolo"><img src="motion/3-7.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 7"></div><div class="filmPair"><img src="motion/3-8.webp" width="1920" height="1357" loading="lazy" alt="Kill Bill — still 8"><img src="motion/3-9.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 9"></div><div class="loop filmStrip" tabindex="0" aria-label="Film frames"><div><img src="motion/3-10.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 10"><img src="motion/3-11.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 11"><img src="motion/3-12.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 12"><img src="motion/3-13.webp" width="1920" height="1355" loading="lazy" alt="Kill Bill — still 13"></div></div><div class="filmSolo"><img src="motion/3-14.webp" width="1920" height="541" loading="lazy" alt="Kill Bill — still 14"></div></article></template>
+<template id="motion4"><article class="issue"><img src="motion/4-0.webp" width="1920" height="1010" loading="eager" alt="The History of Macaron"><div class="motionBio tower"><img src="motion/4-2.webp" width="1440" height="1080" loading="lazy" alt="The History of Macaron — poster"><div><p>How did a&nbsp;small almond biscuit become a&nbsp;symbol of&nbsp;France? This animated explainer follows competing French and Italian origin stories and traces the macaron’s&nbsp;transformation into the colourful sandwich we&nbsp;know today.</p><p>Motion graphics in&nbsp;Adobe After Effects</p><a href="https://kinescope.io/ae1RkxVQC7CrVyUfZbCC4c" target="_blank" rel="noopener noreferrer">Watch on&nbsp;Kinescope ↗</a></div></div><div class="filmPair"><img src="motion/4-6.gif" width="1310" height="983" loading="lazy" alt="The History of Macaron — animation 6"><img src="motion/4-8.gif" width="677" height="508" loading="lazy" alt="The History of Macaron — animation 8"></div><div class="filmSolo"><img src="motion/4-12.gif" width="864" height="648" loading="lazy" alt="The History of Macaron — animation 12"></div><div class="filmPair"><img src="motion/4-16.gif" width="1310" height="983" loading="lazy" alt="The History of Macaron — animation 16"><img src="motion/4-22.gif" width="1152" height="864" loading="lazy" alt="The History of Macaron — animation 22"></div></article></template>
+<template id="art0"><article class="issue"><img src="art/0-11.webp" width="1920" height="1440" loading="eager" alt="Mamma Mia"><div class="artIntro"><div><p>News of&nbsp;a&nbsp;third Mamma Mia! film made me&nbsp;want to&nbsp;revisit the cast. I&nbsp;painted six portraits in&nbsp;the soft colours of&nbsp;a&nbsp;Greek summer, pairing the characters as&nbsp;if&nbsp;they were sharing a&nbsp;scene.</p><p>Digital drawing in&nbsp;Adobe Photoshop</p></div></div><div class="loop artRoll" tabindex="0" aria-label="Illustrations"><div><img src="art/0-1.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 1"><img src="art/0-2.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 2"><img src="art/0-4.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 4"><img src="art/0-5.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 5"><img src="art/0-7.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 7"><img src="art/0-8.webp" width="1667" height="2000" loading="lazy" alt="Mamma Mia — illustration 8"></div></div><div class="artSpread"><img src="art/0-10.webp" width="1920" height="1358" loading="lazy" alt="Mamma Mia — illustration 10"></div></article></template>
+<template id="art1"><article class="issue"><img src="art/1-13.webp" width="1750" height="1280" loading="eager" alt="Herbarium"><div class="artIntro"><div><p>I&nbsp;spent autumn afternoons walking slowly and gathering fallen leaves. Back at&nbsp;my&nbsp;desk, I&nbsp;studied the differences between them. As&nbsp;the ink spread across wet paper, it&nbsp;traced branching shapes as&nbsp;unpredictable as&nbsp;the veins in&nbsp;each leaf.</p><p>Chinese ink and watercolour</p></div></div><div class="artPair"><img src="art/1-1.webp" width="912" height="1255" loading="lazy" alt="Herbarium — illustration 1"><img src="art/1-2.webp" width="912" height="1255" loading="lazy" alt="Herbarium — illustration 2"></div><div class="artSpread"><img src="art/1-3.webp" width="1750" height="1280" loading="lazy" alt="Herbarium — illustration 3"></div><div class="artPair"><img src="art/1-4.webp" width="912" height="1255" loading="lazy" alt="Herbarium — illustration 4"><img src="art/1-5.webp" width="913" height="1255" loading="lazy" alt="Herbarium — illustration 5"></div><div class="herbWarm"><img src="art/1-9.webp" width="1454" height="2000" loading="lazy" alt="Herbarium — illustration 9"></div><div class="herbInk"><img src="art/1-10.webp" width="1079" height="1484" loading="lazy" alt="Herbarium — illustration 10"></div><div class="leafSheets"><img src="art/1-6.webp" width="1279" height="1758" loading="lazy" alt="Herbarium — illustration 6"><img src="art/1-7.webp" width="1079" height="1484" loading="lazy" alt="Herbarium — illustration 7"><img src="art/1-8.webp" width="1079" height="1484" loading="lazy" alt="Herbarium — illustration 8"></div><div class="herbGold"><img src="art/1-11.webp" width="1454" height="2000" loading="lazy" alt="Herbarium — illustration 11"></div><div class="leafSingle"><img src="art/1-12.webp" width="1156" height="1721" loading="lazy" alt="Herbarium — illustration 12"></div><div class="loop filmStrip" tabindex="0" aria-label="Illustrations"><div><img src="art/1-14.webp" width="1750" height="1280" loading="lazy" alt="Herbarium — illustration 14"><img src="art/1-15.webp" width="1470" height="1070" loading="lazy" alt="Herbarium — illustration 15"><img src="art/1-16.webp" width="1750" height="1280" loading="lazy" alt="Herbarium — illustration 16"><img src="art/1-17.webp" width="1920" height="1403" loading="lazy" alt="Herbarium — illustration 17"></div></div></article></template>
+<template id="art2"><article class="issue"><img src="art/2-5.webp" width="1920" height="1357" loading="eager" alt="Svetoten’"><div class="artIntro"><div><p>We&nbsp;can spend a&nbsp;long time looking at&nbsp;an&nbsp;object without noticing the light that lets us&nbsp;see it.&nbsp;In&nbsp;this zine, I&nbsp;turned my&nbsp;attention to&nbsp;the sources of&nbsp;light I&nbsp;encounter every day in&nbsp;the city, from a&nbsp;bare bulb to&nbsp;a&nbsp;street lit up&nbsp;at&nbsp;night.</p><p>Traditional mixed media</p><a href="https://www.calameo.com/read/007419072d9d51008cc57" target="_blank" rel="noopener noreferrer">Read the full zine ↗</a></div></div><div class="artSpread"><img src="art/2-10.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 10"></div><div class="artPair"><img src="art/2-1.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 1"><img src="art/2-2.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 2"></div><div class="loop filmStrip" tabindex="0" aria-label="Illustrations"><div><img src="art/2-3.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 3"><img src="art/2-4.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 4"><img src="art/2-6.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 6"><img src="art/2-7.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 7"></div></div><div class="artSpread"><img src="art/2-8.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 8"></div><div class="artSpread"><img src="art/2-9.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 9"></div><div class="loop filmStrip" tabindex="0" aria-label="Illustrations"><div><img src="art/2-11.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 11"><img src="art/2-12.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 12"><img src="art/2-13.webp" width="1920" height="1357" loading="lazy" alt="Svetoten’ — illustration 13"></div></div><div class="artSpread"><img src="art/2-14.webp" width="1920" height="730" loading="lazy" alt="Svetoten’ — illustration 14"></div></article></template>
+<template id="art3"><article class="issue"><img src="art/3-1.webp" width="2480" height="1150" loading="eager" alt="Birds & Jungles"><div class="artIntro"><div><p>You often hear a&nbsp;rainforest before you see a&nbsp;single bird. In&nbsp;these three watercolours, I&nbsp;painted the birds in&nbsp;red so&nbsp;the eye can follow their calls from branch to&nbsp;branch.</p><p>Watercolour</p></div></div><div class="artSpread"><div class="artDetail " style="--pos:9%"><img src="art/3-2.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div><div class="artPair"><img src="art/3-2.jpg" width="1240" height="1750" loading="lazy" alt="Watercolour from Birds & Jungles"><div class="artDetail zoom" style="--pos:83%"><img src="art/3-2.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div><div class="artSpread"><div class="artDetail " style="--pos:72%"><img src="art/3-3.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div><div class="artPair"><img src="art/3-3.jpg" width="1240" height="1750" loading="lazy" alt="Watercolour from Birds & Jungles"><div class="artDetail zoom" style="--pos:12%"><img src="art/3-3.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div><div class="artSpread"><div class="artDetail " style="--pos:16%"><img src="art/3-4.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div><div class="artPair"><img src="art/3-4.jpg" width="1240" height="1750" loading="lazy" alt="Watercolour from Birds & Jungles"><div class="artDetail zoom" style="--pos:91%"><img src="art/3-4.jpg" width="1240" height="1750" loading="lazy" alt="Red birds among tropical branches — watercolour detail"></div></div></article></template>
+<template id="art4"><article class="issue"><img src="art/4-12.webp" width="1920" height="1408" loading="eager" alt="Don’t Cry, Drink Coffee"><div class="artIntro"><div><p>I&nbsp;invented a&nbsp;series of&nbsp;holidays for Don’t&nbsp;Cry, Drink Coffee, a&nbsp;café with a&nbsp;pool table. Vitalik the pigeon and Petya the seagull celebrate everything from Experimental Syrup Day to&nbsp;International Eight Ball Day in&nbsp;these illustrated postcards.</p><p>Digital drawing in&nbsp;Adobe Photoshop</p></div></div><div class="artSpread"><img src="art/4-1.webp" width="1920" height="1580" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 1"></div><div class="loop artRoll" tabindex="0" aria-label="Illustrations"><div><img src="art/4-2.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 2"><img src="art/4-4.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 4"><img src="art/4-5.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 5"><img src="art/4-7.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 7"><img src="art/4-8.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 8"><img src="art/4-10.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 10"><img src="art/4-11.webp" width="1414" height="2000" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 11"></div></div><div class="artPair"><img src="art/4-3.webp" width="1920" height="1236" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 3"><img src="art/4-6.webp" width="1920" height="1237" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 6"></div><div class="artSpread"><img src="art/4-9.webp" width="1920" height="1237" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 9"></div><div class="artSpread"><img src="art/4-13.webp" width="1920" height="1772" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 13"></div><div class="artSpread"><img src="art/4-14.webp" width="1920" height="1237" loading="lazy" alt="Don’t Cry, Drink Coffee — illustration 14"></div></article></template>
+<template id="identity0"><article class="issue"><img src="brand/0-1.gif" width="1920" height="1080" loading="eager" alt="SAMPLE — animated floral composition"><div class="scanIntro"><p>SAMPLE is&nbsp;a&nbsp;festival of&nbsp;perfume and scent where visitors can explore how we&nbsp;perceive smells and how perfumes are made.</p><p>The festival looks at&nbsp;perfumery as&nbsp;a&nbsp;creative process and explores the science behind how we&nbsp;create and perceive fragrances.</p></div><div class="artSpread"><img src="brand/0-2.webp" width="1920" height="998" loading="lazy" alt="SAMPLE — festival wordmark"></div><div class="artBand"><img src="brand/0-4.webp" width="1750" height="559" loading="lazy" alt="SAMPLE — festival installation"></div><div class="scoreLine"><p>The festival aims to&nbsp;make the chemistry and biology of&nbsp;smell accessible and engaging, helping each visitor find the fragrance notes that suit them.</p></div><div class="artSpread"><img src="brand/0-6.webp" width="1920" height="998" loading="lazy" alt="SAMPLE — poster series"></div><div class="scoreLine"><p>Fragrance molecules are like musical notes. On&nbsp;their own they can sound dull or&nbsp;even unpleasant, but in&nbsp;the right combination they form a&nbsp;harmonious symphony.</p></div><div class="artSpread"><img src="brand/0-8.webp" width="1920" height="998" loading="lazy" alt="SAMPLE — tickets and wristbands"></div><div class="loop filmStrip" tabindex="0" aria-label="Festival posters"><div class="brandFrames"><img src="brand/0-9.webp" width="1750" height="1240" loading="lazy" alt="SAMPLE — orange and blue street posters"><img src="brand/0-10.webp" width="1750" height="1240" loading="lazy" alt="SAMPLE — green poster"><img src="brand/0-11.webp" width="1750" height="1240" loading="lazy" alt="SAMPLE — pink poster"></div></div><div class="filmPair"><img src="brand/0-12.webp" width="1920" height="1536" loading="lazy" alt="SAMPLE — social posts"><img src="brand/0-13.webp" width="1750" height="1240" loading="lazy" alt="SAMPLE — mobile screen"></div><div class="artSpread"><img src="brand/0-14.gif" width="1500" height="800" loading="lazy" alt="SAMPLE — animated social campaign"></div><div class="filmPair"><img src="brand/0-15.webp" width="1750" height="1240" loading="lazy" alt="SAMPLE — printed stationery"><img src="brand/0-16.webp" width="1920" height="1035" loading="lazy" alt="SAMPLE — festival merchandise"></div><div class="artSpread"><img src="brand/0-17.webp" width="1920" height="1112" loading="lazy" alt="SAMPLE — fragrance bottle"></div></article></template>
+<template id="identity1"><article class="issue"><img src="brand/1-8.webp" width="1920" height="1337" loading="eager" alt="KONIX — the three designs"><div class="scanIntro"><p>For a&nbsp;new range of&nbsp;KONIX beers, I&nbsp;recast the brand’s&nbsp;moose mascot in&nbsp;three familiar works of&nbsp;art.</p><p>I&nbsp;drew each scene in&nbsp;a&nbsp;playful vector style. The fruit sour, stout and IPA each have their own palette, with the moose’s&nbsp;antlers framing every portrait.</p></div><div class="loop filmStrip" tabindex="0" aria-label="Fruit sour, stout and IPA"><div class="brandFrames"><img src="brand/1-1.webp" width="1920" height="1981" loading="lazy" alt="KONIX — fruit sour can"><img src="brand/1-3.webp" width="1920" height="1981" loading="lazy" alt="KONIX — stout can"><img src="brand/1-5.webp" width="1920" height="1981" loading="lazy" alt="KONIX — IPA can"></div></div><div class="filmPair"><img src="brand/1-2.webp" width="1920" height="1508" loading="lazy" alt="KONIX — fruit sour by the pool"><img src="brand/1-4.webp" width="1920" height="1379" loading="lazy" alt="KONIX — cans against the sky"></div><div class="artSpread"><img src="brand/1-6.webp" width="1920" height="1440" loading="lazy" alt="KONIX — repeating can pattern"></div><div class="artBand"><img src="brand/1-7.webp" width="1920" height="1440" loading="lazy" alt="KONIX — retail display"></div><div class="filmPair"><img src="brand/1-9.webp" width="1920" height="1440" loading="lazy" alt="KONIX — phone cases"><img src="brand/1-10.webp" width="1920" height="1358" loading="lazy" alt="KONIX — printed illustrations"></div></article></template>
+<template id="identity2"><article class="issue"><img src="brand/2-13.webp" width="1920" height="1440" loading="eager" alt="VkusVill — lemonade collection"><div class="scanIntro"><p>I&nbsp;drew on&nbsp;Art Nouveau for VkusVill’s&nbsp;lemonade labels. Its intricate curves echo the unusual flavour combinations in&nbsp;the range.</p><p>I&nbsp;paired vivid summer colours with winding stems, flowers and fruit to&nbsp;show the natural ingredients in&nbsp;each drink.</p></div><div class="brandRow"><img src="brand/2-1.webp" width="1920" height="1550" loading="lazy" alt="VkusVill — rose label"><img src="brand/can2.gif" width="1440" height="1227" loading="lazy" alt="Rose lemonade can rotating through three views"></div><div class="brandRow reverse"><img src="brand/2-5.webp" width="1920" height="1550" loading="lazy" alt="VkusVill — lavender label"><img src="brand/can6.gif" width="1440" height="1227" loading="lazy" alt="Lavender lemonade can rotating through three views"></div><div class="brandRow"><img src="brand/2-9.webp" width="1920" height="1550" loading="lazy" alt="VkusVill — blackcurrant label"><img src="brand/can10.gif" width="1440" height="1227" loading="lazy" alt="Blackcurrant lemonade can rotating through three views"></div><div class="artSpread"><img src="brand/2-14.webp" width="1920" height="1651" loading="lazy" alt="VkusVill — the three cans"></div><div class="scoreLine"><p>The same illustrations wrap around bottles as&nbsp;well as&nbsp;cans, keeping each flavour recognisable across different packaging formats.</p></div><div class="loop filmStrip" tabindex="0" aria-label="Packaging variations"><div class="brandFrames"><img src="brand/2-15.webp" width="1920" height="1407" loading="lazy" alt="VkusVill — cans in motion"><img src="brand/2-16.webp" width="1920" height="1373" loading="lazy" alt="VkusVill — can and bottle"><img src="brand/2-17.webp" width="1920" height="1346" loading="lazy" alt="VkusVill — bottle packaging"></div></div></article></template>
+<template id="identity3"><article class="issue"><img src="brand/3-14.webp" width="1920" height="1355" loading="eager" alt="Peredelkino — envelope and cards"><div class="scanIntro"><p>Peredelkino is&nbsp;a&nbsp;literary centre with writers’ residencies, public events and spaces to&nbsp;work and unwind. It&nbsp;preserves an&nbsp;artistic legacy while supporting emerging writers.</p><p>For the new identity, I&nbsp;wanted to&nbsp;capture the quiet intimacy of&nbsp;the place. I&nbsp;borrowed the grid, footnotes and paper textures of&nbsp;a&nbsp;printed book to&nbsp;connect two visual approaches.</p></div><div class="artBand"><img src="brand/3-1.webp" width="1920" height="567" loading="lazy" alt="Peredelkino — wordmark"></div><div class="artSpread"><img src="brand/3-2.webp" width="1920" height="1191" loading="lazy" alt="Peredelkino — monogram and grid"></div><div class="brandRow"><img src="brand/3-3.webp" width="1920" height="799" loading="lazy" alt="Peredelkino — typeface"><img src="brand/3-4.webp" width="1920" height="799" loading="lazy" alt="Peredelkino — colour palette"></div><div class="artSpread"><img src="brand/3-5.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — website"></div><div class="filmPair"><img src="brand/3-6.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — poster and phone"><img src="brand/3-7.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — mobile layouts"></div><div class="scoreLine"><p>One approach mimics a&nbsp;flipbook. Images fade as&nbsp;if&nbsp;they were showing through the next page. In&nbsp;the other, a&nbsp;sheet of&nbsp;tracing paper slides across a&nbsp;full-bleed photograph.</p></div><div class="archiveGrid"><div><img src="brand/3-9.gif" width="1971" height="1000" loading="lazy" alt="Peredelkino — animated typography"></div><div><img src="brand/3-10.gif" width="1329" height="750" loading="lazy" alt="Peredelkino — animated page transitions"></div><div class="archiveLeft"><img src="brand/3-8.gif" width="1753" height="1040" loading="lazy" alt="Peredelkino — animated social posts"></div><div class="archiveRight"><img src="brand/3-8.gif" width="1753" height="1040" loading="lazy" alt="Peredelkino — literary archive cover"></div></div><div class="brandNote"><img src="brand/3-11.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — public posters"><a href="https://kinescope.io/daLzM3967PffqCX6huK8Yw" target="_blank" rel="noopener noreferrer">Watch on&nbsp;Kinescope ↗</a></div><div class="artBand"><img src="brand/3-12.webp" width="1920" height="799" loading="lazy" alt="Peredelkino — outdoor campaign"></div><div class="filmPair"><img src="brand/3-13.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — printed matter"><img src="brand/3-15.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — open booklet"></div><div class="artPair"><img src="brand/3-16.webp" width="1024" height="1461" loading="lazy" alt="Peredelkino — cup"><img src="brand/3-17.webp" width="1024" height="1461" loading="lazy" alt="Peredelkino — tote bag"></div><div class="filmPair"><img src="brand/3-18.webp" width="1920" height="1355" loading="lazy" alt="Peredelkino — stationery"><img src="brand/3-19.webp" width="1920" height="1823" loading="lazy" alt="Peredelkino — printed covers"></div></article></template>
+<template id="av0"><article class="issue"><img src="av/0-12.webp" width="1920" height="1524" alt="APS Energy — grey tote with orange pulse line" loading="eager"><div class="scanIntro"><p>APS Energy is&nbsp;a&nbsp;Russian manufacturer of&nbsp;uninterruptible power systems. I&nbsp;developed a&nbsp;new visual identity for its merchandise, building on&nbsp;the company’s&nbsp;existing logo.</p><p>The heavy shapes of&nbsp;the original mark convey strength and reliability. I&nbsp;kept its distinctive petal and redrew the lettering as&nbsp;a&nbsp;fine pulse line to&nbsp;express the energy and team spirit behind the company.</p></div><div class="logoMotion"><img src="av/pulse.gif" width="1600" height="800" alt="The APS Energy logo gives way to an orange pulse line"></div><div class="filmSolo"><img src="av/0-4.webp" width="1400" height="1123" alt="APS Energy — hoodie" loading="lazy"></div><div class="artPair"><img src="av/0-5.webp" width="1086" height="1448" alt="APS Energy — folded merchandise" loading="lazy"><img src="av/0-6.webp" width="1086" height="1448" alt="APS Energy — merchandise details" loading="lazy"></div><div class="drinkPair"><img src="av/0-8.webp" width="1820" height="1024" alt="APS Energy — mug" loading="lazy"><img src="av/0-7.webp" width="1672" height="941" alt="APS Energy — water bottle" loading="lazy"></div><div class="filmSolo"><img src="av/0-9.webp" width="1373" height="856" alt="APS Energy — pens" loading="lazy"></div><div class="filmPair"><img src="av/0-10.webp" width="1920" height="1807" alt="APS Energy — key straps" loading="lazy"><img src="av/0-11.webp" width="1122" height="1402" alt="APS Energy — orange notebook" loading="lazy"></div><div class="artSpread"><img src="av/0-13.webp" width="1920" height="1548" alt="APS Energy — calendar illustration" loading="lazy"></div><div class="filmSolo"><img src="av/0-14.webp" width="1200" height="896" alt="APS Energy — wall calendar" loading="lazy"></div></article></template>
+<template id="av1"><article class="issue"><img src="av/1-9.webp" width="1536" height="1024" alt="VERSTA — floral merchandise collection" loading="eager"><div class="scanIntro"><p>VERSTA makes composite decking and fence boards in&nbsp;Russia. I&nbsp;designed a&nbsp;new visual identity and a&nbsp;range of&nbsp;merchandise for the company’s&nbsp;exhibition stand at&nbsp;MosBuild.</p><p>I&nbsp;drew inspiration from the floral motifs of&nbsp;Ural-Siberian folk painting, once common on&nbsp;nineteenth-century wooden houses. The mountain peaks in&nbsp;VERSTA’s&nbsp;logo became the petals of&nbsp;a&nbsp;flower.</p></div><div class="logoMotion"><img src="av/bloom.gif" width="1320" height="760" alt="VERSTA’s mountain symbol becomes a flower"></div><div class="leafSingle"><img src="av/1-2.webp" width="952" height="1115" alt="VERSTA — Ural-Siberian floral painting" loading="lazy"></div><div class="artBand"><img src="av/1-10.webp" width="1920" height="904" alt="VERSTA — ornamental border" loading="lazy"></div><div class="filmPair"><img src="av/1-4.webp" width="1536" height="1024" alt="VERSTA — key straps" loading="lazy"><img src="av/1-5.webp" width="1502" height="2000" alt="VERSTA — sticker sheet" loading="lazy"></div><div class="verstaPattern"><img src="av/pattern.png" width="945" height="296" alt="VERSTA floral ornament on green"></div><div class="brandRow"><img src="av/1-6.webp" width="1536" height="1024" alt="VERSTA — charcoal pouch" loading="lazy"><img src="av/1-8.webp" width="1493" height="1054" alt="VERSTA — pouch and accessories" loading="lazy"></div><div class="scoreLine"><p>For the 2026 calendar, I&nbsp;returned to&nbsp;the Ural Mountains in&nbsp;the original logo. The colours and textures of&nbsp;VERSTA’s&nbsp;boards form the overlapping ridges of&nbsp;the landscape.</p></div><div class="artSpread"><img src="av/1-11.webp" width="1920" height="1299" alt="VERSTA — 2026 calendar cover" loading="lazy"></div><div class="loop filmStrip" tabindex="0" aria-label="Calendar details"><div class="avFrames"><img src="av/1-12.webp" width="1920" height="1299" alt="VERSTA — pale blue calendar design" loading="lazy"><img src="av/1-13.webp" width="1920" height="1299" alt="VERSTA — grey mountain texture" loading="lazy"><img src="av/1-14.webp" width="1920" height="1299" alt="VERSTA — wood grain detail" loading="lazy"></div></div><div class="avEnd"><img src="av/1-15.webp" width="945" height="237" alt="VERSTA — flower emblem" loading="lazy"></div></article></template>
+<template id="glow"><article class="issue"><img src="glow/cover.jpg" width="1600" height="1200" alt="Glow on a phone surrounded by glossy violet shapes"><div class="scanIntro"><p>Glow brings makeup artists and beauty enthusiasts together to&nbsp;share looks, compare products and find local events.</p><p>Creators can post their own work or&nbsp;use Glow’s&nbsp;AI&nbsp;makeup generator to&nbsp;explore new ideas and share them with the community.</p></div><section class="glFlow"><div class="glPin"><div class="glDevice"><img class="current" src="glow/welcome.gif" alt=""><div class="glFeed"><div class="glScroll"><div class="glTop"></div><div class="glPromo">подборка сияющих<br>макияжей для встречи<br>Нового года</div><div class="glBottom"></div></div>
+<svg aria-hidden="true" viewBox="0 0 196 36"><g stroke="white" fill="none" stroke-width="1.45" stroke-linejoin="round"><path d="M21 12h10v4H21z M21 19h10v5H21z M56 24V12h9v12l-4.5-4z"/><path stroke="#ad93fa" stroke-width="2" d="M95 15h6v6h-6z M95 15h-3a3 3 0 1 1 3-3z M101 15v-3a3 3 0 1 1 3 3z M95 21v3a3 3 0 1 1-3-3z M101 21h3a3 3 0 1 1-3 3z"/><circle cx="134" cy="14" r="3"/><path d="M129 24v-2q0-3 5-3t5 3v2z M166 12v12m4-12v12m4-12v12"/><g fill="white"><circle cx="166" cy="16" r="1"/><circle cx="170" cy="21" r="1"/><circle cx="174" cy="15" r="1"/></g></g></svg></div><img src="glow/162-591.png" alt=""><img src="glow/saves.gif" alt=""><img src="glow/tips.gif" alt=""><img src="glow/profile.gif" alt=""></div><div class="glText"><div class="current"><small>01 / 06</small><strong>Welcome</strong><p>Meet makeup creators, discover the look generator and explore the tips library.</p></div><div><small>02 / 06</small><strong>Discovery</strong><p>Browse the feed for fresh ideas and looks from creators you follow.</p></div><div><small>03 / 06</small><strong>Look details</strong><p>Open a&nbsp;photo to&nbsp;see the makeup up&nbsp;close and save it&nbsp;for later.</p></div><div><small>04 / 06</small><strong>Saved looks</strong><p>Filter your saved looks by&nbsp;a&nbsp;detail, like rhinestones.</p></div><div><small>05 / 06</small><strong>Beauty tips</strong><p>Tap the mascara wand to&nbsp;open a&nbsp;three-step guide.</p></div><div><small>06 / 06</small><strong>Creator profile</strong><p>Filter a&nbsp;creator’s&nbsp;gallery by&nbsp;style while keeping their profile in&nbsp;view.</p></div></div></div></section><div class="loop glGallery" tabindex="0" aria-label="Glow interface gallery"><div><img src="glow/49-229.png" width="430" height="932" alt="Look generator" loading="lazy"><img src="glow/49-151.png" width="430" height="932" alt="Saved looks" loading="lazy"><img src="glow/162-591.png" width="430" height="932" alt="Creator post" loading="lazy"><img src="glow/49-215.png" width="430" height="932" alt="Tips library" loading="lazy"><img src="glow/283-1916.png" width="430" height="932" alt="Onboarding" loading="lazy"></div></div><div class="glBrand glKit"><img src="glow/kit.png" width="1600" height="790" alt="IBM Plex Sans, Be Vietnam Regular, Glow colour palette and app icon" loading="lazy"><img src="glow/phones.png" width="1200" height="1060" alt="Post and creator profile on two phones" loading="lazy"></div><div class="glBrand glMock"><img src="glow/flower.png" width="790" height="950" alt="" loading="lazy"><img src="glow/flat.png" width="1618" height="1078" alt="Glow interface across a collection of phones" loading="lazy"></div><div class="glBrand glPoster"><img src="glow/print.png" width="1919" height="1918" alt="Glow campaign poster on translucent folds" loading="lazy"><img src="glow/poster.png" width="1238" height="1748" alt="Glow poster promoting the AI makeup generator" loading="lazy"></div><div class="glBrand glGoods"><img src="glow/pouch.png" width="2237" height="1490" alt="Quilted makeup pouch with the Glow flower print" loading="lazy"><img src="glow/charm.png" width="1918" height="1918" alt="Lilac phone with sculptural flower charms" loading="lazy"></div><a class="glLink" target="_blank" rel="noopener" href="https://www.figma.com/proto/VnQBhBR6ami18jGx0RJhlF/glow-2.0?node-id=283-1879&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=283%3A1434&amp;page-id=0%3A1">Try the Glow prototype ↗</a></article></template>
+<template id="ural"><article class="issue"><img src="ural/220.jpg" width="4096" height="1220" alt="Panoramic mug design with green geological contours" loading="eager"><div class="scanIntro"><p>UralAsbest is&nbsp;a&nbsp;mining and mineral processing company in&nbsp;the Urals.</p><p>I&nbsp;drew on&nbsp;geological maps and isometric drawing to&nbsp;adapt the company’s&nbsp;visual identity for print, merchandise and exhibition graphics.</p></div><div class="uRow uMugs"><img src="ural/260.jpg" width="3871" height="2581" alt="Map wrapping around the mug" loading="lazy"><img src="ural/284.jpg" width="3944" height="2630" alt="Reverse view of the mug" loading="lazy"></div><div class="uRow uCards"><img src="ural/252.jpg" width="3204" height="4096" alt="Business cards on a dark backdrop" loading="lazy"><div class="uStack"><img src="ural/216.jpg" width="1060" height="600" alt="Russian business card" loading="lazy"><img src="ural/212.jpg" width="1060" height="600" alt="English business card" loading="lazy"></div></div><div class="uRow uCharts"><div class="uSheets"><img src="ural/276.jpg" width="3508" height="2480" alt="Bar charts comparing particle sizes" loading="lazy"><img src="ural/248.jpg" width="3508" height="2480" alt="Brochure cover and circular diagrams" loading="lazy"></div><p>The brochure uses bar charts to&nbsp;compare the particle sizes of&nbsp;chrysotile sand. The grainy texture inside each bar echoes the material itself.</p></div><div class="uSolo"><img src="ural/268.jpg" width="4096" height="2731" alt="Folded production brochure" loading="lazy"></div><div class="loop torRoll" tabindex="0" aria-label="Toratau Geopark brochure"><div><img src="ural/264.jpg" width="4096" height="2731" alt="Toratau guide folded out" loading="lazy"><img src="ural/228.jpg" width="3508" height="2480" alt="Toratau Geopark brochure exterior" loading="lazy"><img src="ural/280.jpg" width="4096" height="2731" alt="Inside the open guide" loading="lazy"><img src="ural/236.jpg" width="3508" height="2480" alt="Natural sites inside the Toratau guide" loading="lazy"></div></div><div class="uSolo badgePhoto"><img src="ural/272.jpg" width="4096" height="2731" alt="Two badges with lanyards" loading="lazy"></div><div class="loop badgeRoll" tabindex="0" aria-label="Event badges"><div><img src="ural/224.jpg" width="1063" height="1654" alt="Green delegate badge" loading="lazy"><img src="ural/204.jpg" width="1063" height="1654" alt="Programme on the reverse" loading="lazy"><img src="ural/200.jpg" width="1063" height="1654" alt="Event schedule" loading="lazy"><img src="ural/232.jpg" width="1063" height="1654" alt="White delegate badge" loading="lazy"></div></div><div class="uLine"><img src="ural/256.jpg" width="4096" height="2048" alt="Isometric diagram of the fibre cement sheet production line" loading="lazy"></div><div class="uSolo uFactory"><img src="ural/208.jpg" width="1672" height="941" alt="Production diagram installed in the factory" loading="lazy"></div><div class="loop torRoll" tabindex="0" aria-label="Visitor programme and information"><div><img src="ural/240.jpg" width="3508" height="2480" alt="Event programme" loading="lazy"><img src="ural/196.jpg" width="1536" height="1024" alt="Printed event guides on a table" loading="lazy"><img src="ural/244.jpg" width="842" height="595" alt="Visitor information and dress code" loading="lazy"></div></div></article></template>
+<template id="semi"><article class="issue"><img src="semi/21.webp" width="1920" height="1357" loading="eager" alt="Semitsvetie game box and playing pieces"><div class="scanIntro"><p>Semitsvetie is&nbsp;a&nbsp;board game inspired by&nbsp;Valentin Kataev’s&nbsp;fairy tale The Seven-Coloured Flower. A&nbsp;wicked old woman has kidnapped a&nbsp;group of&nbsp;children and forced them to&nbsp;compete against one another.</p><p>To&nbsp;get home, you must be&nbsp;the first to&nbsp;collect five magic flowers. Each petal colour appears again on&nbsp;the board, the cards and the playing pieces.</p></div><div class="artBand"><img src="semi/1.webp" width="1920" height="1022" loading="lazy" alt="The old woman and the children"></div><div class="caption"><p>Draw a&nbsp;character card at&nbsp;random. Each child has a&nbsp;strength score and a&nbsp;special trait that helps or&nbsp;hinders them on&nbsp;certain colours.</p></div><div class="sixCards"><img src="semi/2.webp" width="1920" height="1168" loading="lazy" alt="Character cards, first set"><img src="semi/3.webp" width="1920" height="1168" loading="lazy" alt="Character cards, second set"></div><div class="artSpread"><img src="semi/4.webp" width="1920" height="730" loading="lazy" alt="Pattern on the back of the character cards"></div><div class="filmPair"><img src="semi/5.webp" width="1920" height="1357" loading="lazy" alt="Hexagonal game board"><img src="semi/6.gif" width="2631" height="1860" loading="lazy" alt="Animated board pattern"></div><div class="caption"><p>Land on&nbsp;a&nbsp;special space, draw a&nbsp;challenge card and roll the dice.</p></div><div class="loop filmStrip joined" tabindex="0" aria-label="Challenge cards"><div class="semiFrames"><img src="semi/7.webp" width="1920" height="1357" loading="lazy" alt="Blue challenge cards"><img src="semi/9.webp" width="1920" height="1357" loading="lazy" alt="Yellow challenge cards"><img src="semi/11.webp" width="1920" height="1357" loading="lazy" alt="Red challenge cards"></div></div><div class="semiScenes"><img src="semi/8.webp" width="1920" height="730" loading="lazy" alt="Illustrated forest scene"><img src="semi/10.webp" width="1920" height="730" loading="lazy" alt="Illustrated garden scene"><img src="semi/12.webp" width="1920" height="730" loading="lazy" alt="Broken crockery"></div><div class="artSpread"><img src="semi/13.webp" width="1920" height="1022" loading="lazy" alt="The seven-coloured flower"></div><div class="caption"><p>Roll at&nbsp;least the number shown on&nbsp;the card to&nbsp;win a&nbsp;flower. A&nbsp;lower roll costs you one of&nbsp;your five lives.</p></div><div class="filmSolo"><img src="semi/14.gif" width="2631" height="1000" loading="lazy" alt="Animated life counter"></div><div class="artSpread"><img src="semi/15.webp" width="1920" height="1357" loading="lazy" alt="Pawns and flower tokens"></div><div class="artBand"><img src="semi/16.gif" width="2631" height="500" loading="lazy" alt="Animated playing pieces"></div><div class="caption"><p>When two players share a&nbsp;space, the stronger character can take a&nbsp;flower from the other player.</p></div><div class="artSpread"><img src="semi/17.webp" width="1920" height="730" loading="lazy" alt="Red and white hexagons"></div><div class="piecesGrid"><div><img src="semi/18.webp" width="1920" height="1357" loading="lazy" alt="Flower tokens on the board"></div><div><img src="semi/19.webp" width="1920" height="1168" loading="lazy" alt="Dice and challenge cards"></div><div><img src="semi/20.webp" width="1920" height="1357" loading="lazy" alt="Game board detail"></div></div><div class="filmSolo"><img src="semi/22.webp" width="1920" height="1357" loading="lazy" alt="Seven petals in close-up"></div></article></template>
+<template id="scan-page"><article class="issue">
+<img src="scan/0.png" width="1920" height="1080" alt="ScanAR — a tour guide in your pocket" loading="eager">
+<div class="scanIntro"><p>ScanAR turns a&nbsp;walk through the city into a&nbsp;self-guided tour. Scan a&nbsp;landmark to&nbsp;discover its story or&nbsp;use the map to&nbsp;plan your next stop.</p><p>We&nbsp;created ScanAR as&nbsp;a&nbsp;team. I&nbsp;designed the visual identity and contributed to&nbsp;prototyping the app.</p></div><div class="scanSet"><img src="scan/1.png" width="1920" height="1080" alt="ScanAR identifies historic landmarks through your phone camera. Explore at your own pace." loading="lazy"><img src="scan/2.png" width="1920" height="1080" alt="ScanAR — a tour guide in your pocket. More than just a photo. A story that comes to life." loading="lazy"></div><div class="scanStory"><img src="scan/3.png" width="1920" height="1080" alt="Landmark, city map and walking route screens" loading="lazy"></div><div class="scanSet"><img src="scan/4.png" width="1920" height="1080" alt="ScanAR app icon on the home screen" loading="lazy"><img src="scan/5.png" width="1920" height="1080" alt="AR brings history to life in ways lecture notes never could." loading="lazy"></div><div class="scanStory"><img src="scan/6.png" width="1920" height="1080" alt="History isn’t just in textbooks. It’s right in front of you! Point. Discover. Dive in." loading="lazy"></div><div class="scanSet"><img src="scan/7.png" width="1920" height="1080" alt="Scanning, comments and discussion notifications" loading="lazy"><img src="scan/8.png" width="1920" height="1080" alt="ScanAR interface overview" loading="lazy"></div></article></template>
+<template id="horizon-page"><article class="issue"><img src="horizon/2.webp" width="1750" height="1240" alt="Horizon cover and spine" loading="eager"><div class="arrange lead"><div><p>Horizon is&nbsp;the catalogue for an&nbsp;exhibition of&nbsp;the same name devoted to&nbsp;Erik Bulatov, a&nbsp;leading figure in&nbsp;Soviet and Russian underground art.</p><p>The book traces the key ideas in&nbsp;his paintings and the stages of&nbsp;his career.</p></div><img src="horizon/0.webp" width="1441" height="2100" alt="Blue catalogue cover with red horizon line" loading="lazy"></div><div class="flat"><img src="horizon/1.webp" width="1750" height="1240" alt="White lettering across a blue spread" loading="lazy"></div><div class="arrange feature"><img src="horizon/3.webp" width="1750" height="1240" alt="Fold-out jacket with a red horizon" loading="lazy"><p>The cover unfolds. Inside the catalogue sections, horizontal cuts allow readers to&nbsp;turn the upper and lower halves of&nbsp;a&nbsp;page separately.</p></div><div class="arrange offset"><img src="horizon/4.webp" width="1750" height="1240" alt="Paintings framed by the unfolded jacket" loading="lazy"><img src="horizon/6.webp" width="1750" height="1240" alt="Title page" loading="lazy"></div><img class="plan" src="horizon/5.webp" width="1750" height="1240" alt="Catalogue flatplan" loading="lazy"><div class="arrange stagger"><img src="horizon/7.webp" width="1750" height="1240" alt="Contents page" loading="lazy"><img src="horizon/8.webp" width="1750" height="1240" alt="Clouds and type across three spreads" loading="lazy"></div><div class="arrange feature"><img src="horizon/9.webp" width="1750" height="690" alt="Catalogue sequence with red figures" loading="lazy"><p>Three sections explore different techniques in&nbsp;Bulatov’s&nbsp;paintings. The book brings together introductory essays, catalogue entries and the artist’s&nbsp;own notes.</p></div><div class="loop" tabindex="0" aria-label="Book spreads"><div><img src="horizon/10.webp" width="1750" height="1240" alt="Opening essay" loading="lazy"><img src="horizon/11.webp" width="1750" height="1246" alt="Split pages combining two paintings" loading="lazy"><img src="horizon/12.webp" width="1750" height="1240" alt="White type on blue" loading="lazy"></div></div><div class="arrange offset"><img src="horizon/13.webp" width="1750" height="690" alt="Essay and landscape sequence" loading="lazy"><img src="horizon/14.webp" width="1750" height="1240" alt="Turning a split page" loading="lazy"></div><div class="flat"><img src="horizon/15.webp" width="1750" height="690" alt="Blue and white spreads" loading="lazy"></div><div class="loop" tabindex="0" aria-label="Book spreads"><div><img src="horizon/16.webp" width="1750" height="1240" alt="Artist’s notes" loading="lazy"><img src="horizon/17.webp" width="1750" height="618" alt="Detail of the binding" loading="lazy"><img src="horizon/18.webp" width="1750" height="1240" alt="Layered blue pages" loading="lazy"></div></div><div class="arrange closing"><a href="https://www.calameo.com/read/007419072a50c873c5f14" target="_blank" rel="noopener">Read the catalogue on&nbsp;Calaméo ↗</a><img src="horizon/19.webp" width="1750" height="1240" alt="Colophon" loading="lazy"></div></article></template>
+<template id="culture-page"><article class="issue"><img src="culture/14.webp" width="2000" height="1411" alt="Open book on a black background" loading="eager"><div class="arrange lead"><div><p>Cultural Spaces explores theatres that have opened in&nbsp;unlikely places, in&nbsp;buildings never designed for performance.</p><p>Why do&nbsp;people create theatres in&nbsp;these spaces? How does the setting shape a&nbsp;performance, the audience’s&nbsp;experience and the work artists choose to&nbsp;make?</p></div><img src="culture/0.webp" width="1486" height="2100" alt="Cultural Spaces book cover" loading="lazy"></div><div class="arrange offset"><img src="culture/2.webp" width="2000" height="1382" alt="Contents on a red background" loading="lazy"><img src="culture/7.webp" width="2000" height="1122" alt="Detail of the book cover" loading="lazy"></div><div class="flat"><img src="culture/1.webp" width="2000" height="1378" alt="Flatplan of the visual research" loading="lazy"></div><div class="arrange stagger"><img src="culture/4.gif" width="2000" height="1411" alt="Patterned endpapers" loading="lazy"><img src="culture/3.webp" width="2000" height="1212" alt="Chapter headings" loading="lazy"></div><div class="loop" tabindex="0" aria-label="Book spreads"><div><img src="culture/5.webp" width="2000" height="1411" alt="Detail of a page with a small photograph" loading="lazy"><img src="culture/6.gif" width="2000" height="1411" alt="Urban photographs and text" loading="lazy"><img src="culture/8.webp" width="2000" height="1411" alt="Blue stage lighting" loading="lazy"><img src="culture/9.webp" width="2000" height="1411" alt="Archive photography spread" loading="lazy"></div></div><div class="arrange feature"><img src="culture/13.webp" width="2000" height="1411" alt="Staircase and red entrance" loading="lazy"><a href="https://www.calameo.com/read/007419072ef0df1c56def" target="_blank" rel="noopener">Read the visual research on&nbsp;Calaméo ↗</a></div><div class="loop joined" tabindex="0" aria-label="Book spreads"><div><img src="culture/10.webp" width="2000" height="1411" alt="Photographs of performances" loading="lazy"><img src="culture/11.webp" width="2000" height="1411" alt="Fold-out spread of theatre photographs" loading="lazy"><img src="culture/12.webp" width="2000" height="1411" alt="Extended fold-out pages" loading="lazy"></div></div><div class="arrange offset"><img src="culture/15.webp" width="2000" height="1411" alt="Performance in a circular space" loading="lazy"><img src="culture/16.webp" width="2000" height="1122" alt="Detail of the binding and pages" loading="lazy"></div><div class="caption"><a href="https://hsedesign.ru/books/book/a40f5cb52f2d440782e0bc2e23a83a21" target="_blank" rel="noopener">Explore the multimedia book ↗</a></div></article></template>
+<template id="indie-page"><article class="issue">
+<img src="indie/1.webp" width="2000" height="1411" alt="The Origin of Life issue alongside other publications" loading="eager">
+<div class="arrange lead"><div><p>IndieScience is&nbsp;an&nbsp;independent science magazine that explores different perspectives on&nbsp;fundamental scientific questions.</p><p>Each issue stands on&nbsp;its own. The first explores the origins of&nbsp;life on&nbsp;Earth.</p></div><img src="indie/0.webp" width="1530" height="2100" alt="IndieScience magazine cover detail" loading="eager"></div>
+<div class="flat"><img src="indie/2.webp" width="2000" height="1223" alt="Flatplan of the first issue" loading="lazy"></div>
+<div class="caption"><p>The magazine draws on&nbsp;newspaper layouts from the 1990s, with their vivid colours, bold compositions and playful mix of&nbsp;type styles.</p></div>
+<div class="loop" tabindex="0" aria-label="Magazine spreads"><div><img src="indie/3.webp" width="2000" height="1411" alt="Abiogenesis spread with a landscape and a laboratory" loading="lazy"><img src="indie/4.webp" width="2000" height="1411" alt="Meteorites and planetary orbits" loading="lazy"><img src="indie/5.webp" width="2000" height="1411" alt="Pink and white editorial spread" loading="lazy"></div></div>
+<div class="arrange stagger"><img src="indie/6.webp" width="2000" height="1411" alt="Deep Impact detail" loading="lazy"><img src="indie/7.webp" width="2000" height="1411" alt="Foldout of colour-coded chemical diagrams" loading="lazy"></div>
+<div class="arrange feature"><img src="indie/8.webp" width="2000" height="1411" alt="Blue cover against a wall of printed pages" loading="lazy"><p>Written for a&nbsp;general audience, the issue unfolds in&nbsp;three chapters. The first looks at&nbsp;the classical account of&nbsp;how life began and evolved. The second examines disputed theories and ideas scientists have rejected. The third explores the latest discoveries in&nbsp;the field.</p></div>
+<div class="arrange offset"><img src="indie/9.webp" width="2000" height="1411" alt="Pink chapter opener" loading="lazy"><img src="indie/10.webp" width="2000" height="1411" alt="Black and white portrait and text column" loading="lazy"></div>
+<div class="loop" tabindex="0" aria-label="Inside the magazine"><div><img src="indie/11.webp" width="2000" height="1411" alt="Photomicrograph and text detail" loading="lazy"><img src="indie/12.webp" width="2000" height="1411" alt="Green, blue and yellow spread" loading="lazy"><img src="indie/13.webp" width="2000" height="1411" alt="Circular chromatography diagram" loading="lazy"></div></div>
+<div class="arrange closing"><a class="read" href="https://www.calameo.com/read/00741907266e0e62fd36b" target="_blank" rel="noopener">Read the issue on&nbsp;Calaméo ↗</a><img src="indie/14.webp" width="2000" height="1411" alt="Layers of coloured pages" loading="lazy"></div>
+</article></template><section hidden id=detail></section>
+
+
+<script id=data type=application/json>[]</script>
+<script>
+const $=s=>document.querySelector(s),base=document.documentElement.outerHTML,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=c.height=256
+for(let n=0;n<65536;n++){ctx.fillStyle='hsl(0 0% '+(Math.random()*83+17)+'%)';ctx.fillRect(n%256,n/256|0,1,1)}
+document.body.style.setProperty('--noise','url('+c.toDataURL()+')')
+const names=['branding','commercials & more','books','animation','illustration','web'],colors=['#aa8bcf','#8cbbe1','#bfca51','#ed83ab','#ee975c','#84c99b'],lists=[[{"name": "SAMPLE","template": "identity0", "year": "2024", "background": "#000000", "foreground": "#fdfdfd", "url": "img/0-0.gif"}, {"name": "Peredelkino","template": "identity3", "year": "2026", "background": "#002807", "foreground": "#fdfdfd", "url": "img/0-1.webp"}, {"name": "KONIX","template": "identity1", "year": "2025", "background": "#FEFEFE", "foreground": "#271b38", "url": "img/0-2.webp"}, {"name": "Semitsvetie","template":"semi","year":"2023","background":"#fefefe","foreground":"#271b38", "url": "img/0-3.gif"}, {"name": "VkusVill","template": "identity2", "year": "2025", "background": "#FEFEFE", "foreground": "#271b38", "url": "img/0-4.webp"}, {"name": "UralAsbest","template":"ural","year":"","background":"#FDFDFD","foreground":"#271b38", "url": "img/1-1.webp"}, {"name": "APS Energy","template": "av0", "year": "2026", "background": "#394a58", "foreground": "#fdfdfd", "url": "av/0-12.webp"}, {"name": "VERSTA","template": "av1", "year": "2026", "background": "#fefefe", "foreground": "#271b38", "url": "img/1-3.webp"}], [{"name": "rroom house", "ratio": 0.5, "video": true, "id": "01", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "PRAGMATIKA", "ratio": 1.0, "video": false, "id": "02", "text": "Social media covers for Pragmatrix, a mini-game by PRAGMATIKA. Players take on the role of a product designer, choosing UX patterns and racing to meet deadlines.", "extra": ["021", "022"]}, {"name": "exhibition", "ratio": 0.6666666666666666, "video": true, "id": "03", "text": "A poster series for Son v Ruku, a contemporary art exhibition held at VDNKh in Moscow in 2024. The exhibition explored dreams through the work of young artists.", "extra": []}, {"name": "signal", "ratio": 0.7502645502645503, "video": false, "id": "04", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "PRAGMATIKA2", "ratio": 0.5625, "video": false, "id": "05", "text": "Social media covers for PRAGMATIKA’s salary calculator. A playful mock interview uses data from real job listings to estimate your salary.", "extra": ["051", "052"]}, {"name": "season opening", "ratio": 0.5625, "video": false, "gif": true, "id": "06", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "berlin connect", "ratio": 0.7502645502645503, "video": false, "id": "07", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "tbank", "ratio": 0.7075630252100841, "video": false, "id": "08", "text": "A poster and a social media carousel about financial planning, both designed in T‑Bank’s signature style.", "extra": ["081", "082", "083", "084"]}, {"name": "hanafy", "ratio": 0.7056199821587869, "video": false, "id": "09", "text": "Promotional artwork for Hanafy’s permanent makeup pigments.", "extra": []}, {"name": "season opening", "ratio": 0.5625, "video": false, "gif": true, "id": "10", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "exhibition", "ratio": 0.6666666666666666, "video": false, "id": "11", "text": "A poster series for Son v Ruku, a contemporary art exhibition held at VDNKh in Moscow in 2024. The exhibition explored dreams through the work of young artists.", "extra": []}, {"name": "afterparty", "ratio": 0.7498736735725113, "video": false, "id": "12", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "PRAGMATIKA", "ratio": 1.7777777777777777, "video": false, "id": "13", "text": "Social media covers for PRAGMATIKA’s Grade Detector, a short quiz that shows how your skills compare with your expectations.", "extra": ["131", "132"]}, {"name": "tsuyu", "ratio": 0.8002853067047075, "video": false, "id": "14", "text": "A series of social media posts showcasing a fragrance in the signature style of Tsuyu, an Asian perfume brand.", "extra": ["141"]}, {"name": "afterparty", "ratio": 0.5625, "video": true, "id": "15", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "yellow house", "ratio": 0.75, "video": false, "id": "16", "text": "Promotional artwork for a club night hosted by the record label RROOM Music.", "extra": []}, {"name": "tsuyu", "ratio": 0.5625, "video": false, "id": "17", "text": "A series of Instagram Stories introducing a fragrance from Tsuyu, an Asian perfume brand.", "extra": ["171"]}, {"name": "obonyanie", "ratio": 0.5625, "video": true, "id": "18", "text": "A 3D animation about how people perceive scents. It builds on the ideas behind SAMPLE, a perfume festival concept.", "extra": []}, {"name": "queen of hearts", "ratio": 0.858, "video": false, "id": "19", "text": "A T‑shirt concept for Valentine’s Day.", "extra": ["191", "192", "193"]}, {"name": "annki studio", "ratio": 1.2857142857142858, "video": false, "id": "20", "text": "A design study exploring new variations on Annki Studio’s Clover 2.0 shelving units.", "extra": ["201", "202", "203", "204"]}, {"name": "bloommies", "ratio": 0.7, "video": true, "id": "21", "text": "An animated poster for Bloommies, a fictional brand of flower-flavoured gummies.", "extra": []}, {"name": "motion", "ratio": 1.0, "video": true, "id": "22", "text": "A motion graphics exercise.", "extra": []}, {"name": "insects", "ratio": 0.7954035874439462, "video": false, "id": "23", "text": "A series of illustrations and prints inspired by the structure of a living cell.", "extra": ["231", "232", "233"]}, {"name": "bloommies", "ratio": 0.7, "video": true, "id": "24", "text": "An animated poster for Bloommies, a fictional brand of flower-flavoured gummies.", "extra": []}], [{"name": "Horizon","template":"horizon-page","year":"2025","background":"#000","foreground":"#fdfdfd", "url": "img/2-0.webp"}, {"name": "Cultural Spaces","template":"culture-page","year":"2025","background":"#000","foreground":"#fdfdfd", "url": "img/2-1.webp"}, {"name": "IndieScience","template":"indie-page","year":"2026", "background":"#000","foreground":"#fdfdfd", "url": "img/2-2.webp"}], [{"name": "kill bill", "template": "motion3", "year": "2025", "background": "#000000", "foreground": "#fdfdfd", "url": "img/3-0.gif"}, {"name": "(un)cultural plants", "template": "motion0", "year": "2024", "background": "#8fad4c", "foreground": "#211932", "url": "img/3-1.webp"}, {"name": "water park is real cool", "template": "motion2", "year": "2024", "background": "#aacae6", "foreground": "#211932", "url": "img/3-2.gif"}, {"name": "The history of macaron", "template": "motion4", "year": "2026", "background": "#ffd530", "foreground": "#5e1451", "url": "img/3-3.webp"}, {"name": "Striped Instinct", "template": "motion1", "year": "2023", "background": "#FEFEFE", "foreground": "#211932", "url": "img/3-4.gif"}], [{"name": "Svetoten'", "template": "art2", "year": "2023", "background": "#252525", "foreground": "#fdfdfd", "url": "img/4-0.webp"}, {"name": "Don't cry, drink coffee", "template": "art4", "year": "2025", "background": "#ffd25a", "foreground": "#271b38", "url": "img/4-1.webp"}, {"name": "Birds&Jungles", "template": "art3", "year": "2023", "background": "#f9bcda", "foreground": "#271b38", "url": "img/4-2.webp"}, {"name": "herbarium", "template": "art1", "year": "2026", "background": "#000000", "foreground": "#fdfdfd", "url": "img/4-3.webp"}, {"name": "Mamma Mia", "template": "art0", "year": "2025", "background": "#FEFEFE", "foreground": "#271b38", "url": "img/4-4.webp"}], [{"name": "ScanAR","template":"scan-page","year":"2025","background":"#141414","foreground":"#fdfdfd", "url": "img/5-0.webp"}, {"name": "GLOW","template":"glow","year":"2025","background":"#CEC4F0","foreground":"#271b38", "url": "img/5-1.webp"}]],flowers=["img/6-1.webp","img/6-2.webp","img/6-3.webp"]
+let last
+try{last=sessionStorage.getItem('cover')}catch{}
+const choices=colors.filter(t=>t!==last),tone=choices[Math.floor(Math.random()*choices.length)]
+$('header').style.background=tone
+try{sessionStorage.setItem('cover',tone)}catch{}
+let symbol=flowers.map(url=>'<img alt="" src="'+url+'">').join('')
+const field=$('#field'),bloom=$('#bloom')
+bloom.innerHTML=symbol;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){bloom.style.animationPlayState="running";o.disconnect()}}).observe(bloom);bloom.style.animationPlayState="paused"
+function move(b){let x=Math.random(),y=Math.random(),w=parseFloat(b.style.width);if(x<.25)x=-.04;else if(x>.75)x=1.04;b.style.left=(x*(field.clientWidth-w))+'px';b.style.top=(y*(field.clientHeight-w))+'px' }
+function play(count=1){
+field.replaceChildren()
+for(let i=0;i<count;i++){
+let b=document.createElement('button');b.className='bud';b.setAttribute('aria-label','Catch flower')
+b.innerHTML=bloom.innerHTML;b.style.width=Math.max(65,Math.min(innerWidth*.29,195)/Math.sqrt(count*.65+.35))+'px'
+move(b);field.append(b)
+if(count===8){b.disabled=true;b.classList.add('burst');b.style.animationDelay=(.35+i*.055)+'s'}
+else b.onclick=()=>{b.remove();if(field.children.length===6)play(8);else{let old=[...field.children];play(old.length+2);old.forEach((v,j)=>{field.children[j].style.left=v.style.left;field.children[j].style.top=v.style.top})}}
+}
+if(count===8){setTimeout(()=>field.replaceChildren(),1250);setTimeout(()=>play(),1950)}
+}
+let visible=false
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!field.children.length)play()},{threshold:.45}).observe(field)
+if(!reduce)setInterval(()=>{if(visible)for(let b of field.children)if(!b.matches(':hover,:disabled'))move(b)},2700)
+const works=$('#works'),detail=$('#detail'),main=$('main'),nav=$('nav')
+let closeTimer,current=-1,timer,activeTrack,paused=false
+function media(p){
+let m=document.createElement(p.video?'video':'img');m.className='media'+(/kill[\W_]*bill/i.test(p.name)?' kill':'');m.src=p.url;m.alt=p.name
+if(p.video){m.muted=m.loop=m.playsInline=true;m.autoplay=!reduce;m.controls=reduce}
+return m}
+function commercials(tray,projects){
+ tray.classList.add('reel')
+ tray.innerHTML='<div class="ribbon"></div><div class="more"></div><div class="controlsAds"><button aria-label="Previous work">⟵</button><button>Pause</button><button aria-label="Next work">⟶</button></div>'
+ const rail=tray.firstChild,more=rail.nextSibling,[prev,toggle,next]=tray.lastChild.children
+ tray.prepend(tray.lastChild)
+ let selected=null,stopped=reduce,over=false,delay,frame,until=0
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+  let v=e.target;if(e.isIntersecting&&!reduce)v.play().catch(()=>{});else v.pause()
+ }),{root:rail})
+ const cards=[]
+ function center(el){
+  cancelAnimationFrame(frame)
+  const end=performance.now()+520
+  function adjust(){
+   rail.scrollLeft=el.offsetLeft+(el.offsetWidth-rail.clientWidth)/2
+   if(performance.now()<end)frame=requestAnimationFrame(adjust)
+  }
+  adjust()
+ }
+ function select(el){
+  clearTimeout(delay);delay=null
+  if(selected){selected.classList.remove('selected');selected.firstChild.setAttribute('aria-expanded','false');selected.lastChild.replaceChildren()}
+  more.replaceChildren();selected=el
+  if(el){
+   const p=projects[+el.dataset.idx]
+   el.classList.add('selected');el.firstChild.setAttribute('aria-expanded','true')
+   const text=document.createElement('p');text.textContent=p.text.trim().replace(/\s+/gu,' ').replace(/(?<![\p{L}\p{N}])([\p{L}\p{N}]{1,2}[,;:.!?]?) +(?=\S)/gu,'$1\u00a0');el.lastChild.append(text)
+   p.extra.forEach((id,k)=>{const im=new Image();im.src='ads/'+id+'.webp';im.alt=p.name+' — '+(k+1);more.append(im)})
+   center(el)
+  }else cancelAnimationFrame(frame)
+  toggle.textContent=selected?'Close':stopped?'Play':'Pause'
+ }
+ for(let copy=0;copy<2;copy++)projects.forEach((p,i)=>{
+  const el=document.createElement('div');el.className='piece';el.dataset.idx=i
+  const b=document.createElement('button'),m=document.createElement(p.video?'video':'img')
+  b.className='poster';b.setAttribute('aria-expanded','false');if(copy)b.tabIndex=-1
+  m.style.setProperty('--r',p.ratio)
+  const img='ads/'+p.id+(p.gif?'.gif':'.webp')
+  if(p.video){m.muted=m.loop=m.playsInline=true;m.preload='none';m.poster=img;m.src='ads/'+p.id+'.mp4';observer.observe(m)}
+  else {m.alt='';if(p.gif)m.loading='lazy';m.src=img}
+  let label=document.createElement('span');label.textContent=bindWords(p.name);b.append(m,label)
+  let note=document.createElement('div');note.className='note';el.append(b,note);rail.append(el);cards.push(el)
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'){over=true;clearTimeout(delay);if(!selected)delay=setTimeout(()=>select(el),180)}}
+  b.onpointermove=e=>{if(e.pointerType==='mouse'&&selected&&selected!==el&&e.movementX&&!delay){delay=setTimeout(()=>{delay=null;if(b.matches(':hover'))select(el)},220)}}
+  b.onpointerleave=()=>{over=false;clearTimeout(delay);delay=null}
+  b.onclick=e=>{if(selected!==el)select(el);else if(e.pointerType!=='mouse'||!e.detail)select(null)}
+ })
+ tray.onpointerleave=e=>{if(e.pointerType==='mouse'){over=false;clearTimeout(delay);if(selected)select(null)}}
+ tray.onkeydown=e=>{if(e.key==='Escape')select(null)}
+ rail.onpointerdown=()=>until=Date.now()+3500
+ rail.onwheel=()=>until=Date.now()+2400
+ function step(d){
+  let i=selected?cards.indexOf(selected):cards.findIndex(el=>el.offsetLeft+el.offsetWidth>rail.scrollLeft)
+  select(cards[(i+d+projects.length)%projects.length])
+ }
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1)
+ toggle.onclick=()=>{if(!selected)stopped=!stopped;select(null);if(!stopped)toggle.blur()}
+ const id=setInterval(()=>{
+  if(!rail.isConnected||!rail.children.length){clearInterval(id);observer.disconnect();clearTimeout(delay);cancelAnimationFrame(frame);return}
+  if(selected||over||stopped||main.hidden||Date.now()<until||rail.querySelector(':focus-visible'))return
+  let loop=cards[projects.length].offsetLeft-cards[0].offsetLeft
+  rail.scrollLeft=rail.scrollLeft>=loop?rail.scrollLeft-loop:rail.scrollLeft+1
+ },32)
+}
+
+function openCat(i){
+clearTimeout(timer);current=i;activeTrack=null
+categoryElements.forEach((el,j)=>{
+el.classList.toggle('open',i===j);el.firstChild.setAttribute('aria-expanded',i===j)
+let tray=el.lastChild;tray.replaceChildren()
+if(i!==j)return
+if(i===1){commercials(tray,lists[i]);return}
+let t=document.createElement('div');t.className='track';tray.append(t);activeTrack=t;paused=false
+
+function cards(copy){
+lists[i].forEach((p,k)=>{
+let a=document.createElement('a');a.className='card';a.href='#project/'+i+'/'+k;a.append(media(p));if(p.name==='The history of macaron')a.append('The history',document.createElement('br'),'of macaron');else a.append(bindWords(p.name));a.style.animationDelay=Math.min(k,8)*.04+'s';if(copy)a.tabIndex=-1;t.append(a)
+})}
+cards(false)
+t.onpointerenter=()=>paused=true;t.onpointerleave=()=>paused=false
+let x,scroll,drag
+t.onpointerdown=e=>{drag=false;if(e.pointerType==='mouse'){x=e.clientX;scroll=t.scrollLeft;e.preventDefault()}}
+t.onpointermove=e=>{if(e.buttons&&x!=null&&Math.abs(e.clientX-x)>5){drag=true;t.scrollLeft=scroll+x-e.clientX}}
+t.onclick=e=>{if(drag)e.preventDefault()}
+setTimeout(()=>{if(t.isConnected&&t.scrollWidth>t.clientWidth+3&&!reduce){cards(true);t.loopWidth=t.children[lists[i].length].offsetLeft-t.firstChild.offsetLeft}},550)
+})}
+setInterval(()=>{let t=activeTrack;if(t?.loopWidth&&!paused&&!main.hidden&&!t.matches(':focus-within')&&t.getBoundingClientRect().bottom>0){t.scrollLeft++;if(t.scrollLeft>=t.loopWidth)t.scrollLeft=0}},40)
+names.forEach((name,i)=>{
+let el=document.createElement('div');el.className='cat grain';el.style.setProperty('--tone',colors[i]);el.innerHTML='<button class=label>'+name+'</button><div class=tray></div>';works.append(el)
+let b=el.firstChild
+b.onpointerenter=e=>{if(e.pointerType==='mouse'&&current!==i)timer=setTimeout(()=>openCat(i),200)}
+b.onpointerleave=()=>clearTimeout(timer)
+el.onpointerleave=e=>{if(e.pointerType==='mouse'&&current===i&&!main.hidden)closeTimer=setTimeout(()=>{if(!el.matches(':hover')&&!main.hidden&&current===i)openCat(-1)},230)}
+el.onpointerenter=()=>clearTimeout(closeTimer)
+b.onclick=e=>{openCat(i===current&&e.pointerType!=='mouse'?-1:i);if(current===i)el.scrollIntoView({block:'start'})}
+})
+const categoryElements=Array.from(works.children)
+works.prepend(categoryElements[1])
+works.onpointerleave=e=>{if(e.pointerType==='mouse'&&!main.hidden){clearTimeout(timer);clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!main.hidden&&!works.matches(':hover'))openCat(-1)},110)}}
+function mark(){
+let key=main.hidden?'works':$('#contacts').getBoundingClientRect().top<innerHeight*.45?'contacts':works.getBoundingClientRect().top<innerHeight*.45?'works':'about'
+nav.querySelectorAll('a:not(#switchLang)').forEach(a=>a.classList.toggle('on',a.hash==='#'+key))}
+addEventListener('scroll',mark)
+let cleanupCase=()=>{}
+function runCase(){
+ const dispose=[]
+ const flow=detail.querySelector('.glFlow')
+ if(flow){
+  const screens=flow.querySelectorAll('.glDevice>img,.glFeed'),labels=flow.querySelectorAll('.glText>div'),pin=flow.firstChild
+  function syncGlow(){
+   const progress=(parseFloat(getComputedStyle(pin).top)-flow.getBoundingClientRect().top)/(flow.offsetHeight-pin.offsetHeight)
+   const pos=Math.max(0,Math.min(screens.length-.001,progress*screens.length)),step=Math.floor(pos)
+   screens.forEach((screen,i)=>{
+    screen.classList.toggle('current',i===step)
+    labels[i].classList.toggle('current',i===step)
+   })
+   screens[1].style.setProperty('--shift',(-100*(375+79+496-211*932/430)/950*Math.max(0,Math.min(1,(pos-1.1)/.8)))+'%')
+  }
+  syncGlow()
+  for(const event of ['scroll','resize']){
+   window.addEventListener(event,syncGlow,{passive:true})
+   dispose.push(()=>window.removeEventListener(event,syncGlow))
+  }
+ }
+
+ if(!reduce){
+  const observer=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting){e.target.classList.remove('waiting');observer.unobserve(e.target)}
+  },{rootMargin:'0px 0px -3% 0px'})
+  detail.querySelectorAll('.issue img:not(.loop img),.issue p,.issue a').forEach(el=>{
+   if(el.closest('.glFlow')||el===detail.querySelector('.issue img'))return
+   el.classList.add('waiting');observer.observe(el)
+  })
+  dispose.push(()=>observer.disconnect())
+ }
+ detail.querySelectorAll('.loop').forEach((rail,index)=>{
+  const group=rail.firstChild,copy=group.cloneNode(true)
+  copy.setAttribute('aria-hidden','true');rail.append(copy)
+  let x=null,start=0,last=0,phase=0,hold=0,frame
+  rail.onpointerdown=e=>{if(e.pointerType==='mouse'){x=e.clientX;start=rail.scrollLeft;rail.setPointerCapture(e.pointerId)}}
+  rail.onpointermove=e=>{if(x!==null)rail.scrollLeft=start+x-e.clientX}
+  rail.onlostpointercapture=()=>x=null
+  rail.onscroll=()=>{if(Math.abs(phase-rail.scrollLeft)>1)phase=rail.scrollLeft}
+  rail.onwheel=rail.ontouchstart=()=>hold=performance.now()+2600
+  function move(now){
+   let width=group.getBoundingClientRect().width
+   if(rail.scrollLeft>=width-.5&&x===null){rail.scrollLeft=0;phase=0}
+   if(!reduce&&now>hold&&x===null&&!rail.matches(':hover,:focus-within')&&rail.getBoundingClientRect().top<innerHeight&&rail.getBoundingClientRect().bottom>0){
+    phase+=Math.min(50,now-last)*(index ? .038 : .03);rail.scrollLeft=phase
+   }
+   last=now;frame=requestAnimationFrame(move)
+  }
+  frame=requestAnimationFrame(move);dispose.push(()=>cancelAnimationFrame(frame))
+ })
+ cleanupCase=()=>dispose.forEach(fn=>fn())
+}
+function route(){
+cleanupCase();cleanupCase=()=>{}
+let [hash,i,k]=location.hash.split('/');i=+i;k=+k
+if(hash==='#project'&&i===1){location.replace('#category/1');return}
+let p=hash==='#project'&&lists[i]?.[k]
+main.hidden=$('header').hidden=!!p;detail.hidden=!p;detail.replaceChildren()
+if(p){
+let n=lists[i].length
+detail.innerHTML='<div class="bar grain" style="background:'+colors[i]+'"><a href="#project/'+i+'/'+((k+n-1)%n)+'">⟵</a><a class=on href="#category/'+i+'">'+names[i]+'</a><a href="#project/'+i+'/'+((k+1)%n)+'">⟶</a></div><h2></h2>'
+detail.style.setProperty('--case-bg',p.background||'var(--paper)')
+detail.style.setProperty('--case-text',p.foreground||'var(--ink)')
+const title=detail.lastChild
+title.className='caseheading';title.textContent=bindWords(p.name)
+if(p.template){
+ const year=document.createElement('time');year.textContent=p.year;title.append(year)
+ detail.append($('#'+p.template).content.cloneNode(true));runCase()
+}else detail.append(media(p))
+scrollTo({top:0,behavior:'instant'})
+}else if(hash==='#category'&&lists[i]){if(current!==i)openCat(i);categoryElements[i].scrollIntoView()}
+else if(hash){if(hash==='#works')openCat(-1);document.getElementById(hash.slice(1))?.scrollIntoView()}
+mark()}
+onhashchange=route;nav.querySelector('[href="#works"]').onclick=()=>openCat(-1)
+let frame=0
+setInterval(()=>{
+frame=(frame+1)%3
+document.querySelectorAll('#bloom,.bud').forEach((el,i)=>{
+Array.from(el.children).forEach((img,j)=>img.style.visibility=j===(frame+i)%3?'visible':'hidden')
+})
+},165)
+route()
+</script></html>
